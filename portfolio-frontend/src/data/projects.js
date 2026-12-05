@@ -1,15 +1,15 @@
 export const projects = [
     {
-        title: "HealthBridge",
+        title: "Marka",
         description: {
-            fr: "Application médicale complète facilitant la communication entre patients et professionnels de santé. Intégration de messagerie en temps réel, gestion de rendez-vous et dossiers médicaux.",
-            en: "A complete healthcare app that makes communication between patients and health professionals easier, with real-time messaging, appointment scheduling and medical records.",
+            fr: "Générateur de logo, de signature et de nom d'entreprise, avec un studio de création complet : formats, groupes, historique et exports.",
+            en: "Logo, signature and business-name generator with a full creation studio: formats, groups, history and exports.",
         },
-        tech: ["React", "Node.js", "PostgreSQL", "Tailwind CSS", "Socket.io"],
-        github: "#",
+        tech: ["Next.js", "TypeScript", "NestJS", "PostgreSQL"],
+        github: "https://github.com/sorail742/logo-frontend",
         demo: null,
-        image: "/projects-img/healthbridge-desktop.png",
-        mobileImage: "/projects-img/healthbridge-mobile.png"
+        image: null,
+        mobileImage: null
     },
     {
         title: "Cultivateur Market",

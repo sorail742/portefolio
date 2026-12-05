@@ -7,14 +7,14 @@ import { profile } from '../data/profile';
 
 // Styles en ligne : la page est aussi la source du PDF (impression A4, voir index.css)
 const NAVY = '#1f3b5e';
-const ACCENT = '#0e9fb5';
+const ACCENT = '#475569';
 const TEXT = '#334155';
 const MUTED = '#64748b';
 const FONT = '"Inter Variable", Arial, sans-serif';
 
 // Projets mis en avant dans le CV, avec un résumé court
 const cvProjects = {
-  HealthBridge: 'Plateforme de santé : messagerie patients–médecins en temps réel, prise de rendez-vous et dossiers médicaux.',
+  Marka: "Générateur de logo, de signature et de nom d'entreprise, avec studio de création (formats, groupes, historique) et exports.",
   'Cultivateur Market': "Marketplace reliant producteurs locaux et consommateurs : gestion d'inventaire, panier et paiements sécurisés.",
   BCAConnect: "Application de gestion d'entreprise : notifications, rapports de litiges et tableau de bord exécutif.",
 };
@@ -22,10 +22,9 @@ const cvProjects = {
 const languages = [
   { name: 'Français', level: 'Courant' },
   { name: 'Malinké', level: 'Natif' },
-  { name: 'Anglais', level: 'Technique' },
 ];
 
-const interests = ['Veille technologique', 'Open source', 'Systèmes embarqués', 'Sermons et séries islamiques', 'Sport'];
+const interests = ['Veille technologique', 'Open source', 'Systèmes embarqués', 'DevOps', 'Data'];
 
 function SideTitle({ children }) {
   return (
@@ -51,7 +50,7 @@ function ContactLine({ icon: Icon, href, children }) {
   const textStyle = { fontSize: '10.5px', color: '#e2e8f0', wordBreak: 'break-all', lineHeight: 1.3, textDecoration: 'none' };
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '7px' }}>
-      <Icon size={13} color="#7dd3fc" style={{ flexShrink: 0 }} />
+      <Icon size={13} color="#cbd5e1" style={{ flexShrink: 0 }} />
       {/* Liens cliquables, y compris dans le PDF */}
       {href ? <a href={href} style={textStyle}>{children}</a> : <span style={textStyle}>{children}</span>}
     </div>
@@ -89,7 +88,7 @@ const CV = forwardRef((props, ref) => (
         <SideTitle>Compétences</SideTitle>
         {skills.map((domain) => (
           <div key={domain.title.fr} style={{ marginBottom: '9px' }}>
-            <p style={{ fontSize: '10.5px', fontWeight: 700, color: '#7dd3fc', margin: '0 0 4px 0' }}>{domain.title.fr}</p>
+            <p style={{ fontSize: '10.5px', fontWeight: 700, color: '#cbd5e1', margin: '0 0 4px 0' }}>{domain.title.fr}</p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
               {domain.items.map((item) => (
                 <span key={item} style={{ fontSize: '9.5px', color: '#ffffff', backgroundColor: 'rgba(255,255,255,0.12)', borderRadius: '4px', padding: '2px 6px' }}>{item}</span>
@@ -125,9 +124,9 @@ const CV = forwardRef((props, ref) => (
         <h1 style={{ fontFamily: FONT, fontSize: '34px', fontWeight: 900, letterSpacing: '-0.5px', color: NAVY, margin: 0, lineHeight: 1.05 }}>SORY KEITA</h1>
         <p style={{ fontSize: '14px', fontWeight: 700, letterSpacing: '2px', color: ACCENT, textTransform: 'uppercase', margin: '6px 0 10px 0' }}>Développeur Full-Stack & Mobile</p>
         <div style={{ display: 'flex' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', backgroundColor: '#ecfdf5', border: '1px solid #a7f3d0', borderRadius: '20px', padding: '4px 10px' }}>
-            <CheckCircle2 size={12} color="#059669" />
-            <span style={{ fontSize: '10.5px', fontWeight: 600, color: '#047857' }}>Disponible : emploi (CDI / CDD) · missions freelance · stage</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', backgroundColor: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: '20px', padding: '4px 10px' }}>
+            <CheckCircle2 size={12} color={NAVY} />
+            <span style={{ fontSize: '10.5px', fontWeight: 600, color: '#334155' }}>Disponible : emploi (CDI / CDD) · missions freelance · stage</span>
           </div>
         </div>
       </header>
@@ -150,8 +149,7 @@ const CV = forwardRef((props, ref) => (
         </div>
         <ul style={{ margin: '6px 0 0 0', paddingLeft: '16px', fontSize: '11.5px', lineHeight: 1.55, listStyleType: 'disc' }}>
           <li>Conception, développement et maintenance d'applications web avec React et Node.js.</li>
-          <li>Fonctionnalités temps réel (messagerie, notifications) avec Socket.io.</li>
-          <li>Automatisation de processus et création de workflows avec n8n.</li>
+          <li>API robustes et modulaires avec NestJS.</li>
           <li>Déploiement, mises à jour et optimisation des performances.</li>
         </ul>
       </section>
@@ -162,9 +160,6 @@ const CV = forwardRef((props, ref) => (
           <div key={p.title} style={{ marginBottom: '9px' }}>
             <h3 style={{ fontFamily: FONT, fontSize: '12.5px', fontWeight: 700, color: TEXT, margin: 0 }}>{p.title}</h3>
             <p style={{ fontSize: '11px', lineHeight: 1.5, margin: '2px 0 3px 0' }}>{cvProjects[p.title]}</p>
-            <p style={{ fontSize: '10px', color: MUTED, margin: 0 }}>
-              <span style={{ fontWeight: 700, color: NAVY }}>Stack : </span>{p.tech.join(' · ')}
-            </p>
           </div>
         ))}
       </section>
@@ -175,7 +170,7 @@ const CV = forwardRef((props, ref) => (
           <div style={{ position: 'absolute', left: '4px', top: '4px', bottom: '4px', width: '2px', backgroundColor: '#e2e8f0' }} />
           {education.map((item) => (
             <div key={item.title.fr} style={{ position: 'relative', marginBottom: '7px' }}>
-              <div style={{ position: 'absolute', left: '-15px', top: '4px', width: '8px', height: '8px', borderRadius: '50%', backgroundColor: item.status === 'pending' ? '#f59e0b' : item.status === 'current' ? ACCENT : '#10b981' }} />
+              <div style={{ position: 'absolute', left: '-15px', top: '4px', width: '8px', height: '8px', borderRadius: '50%', backgroundColor: item.status === 'pending' ? '#94a3b8' : item.status === 'current' ? NAVY : '#64748b' }} />
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', alignItems: 'baseline' }}>
                 <p style={{ fontSize: '11.5px', fontWeight: 700, color: TEXT, margin: 0 }}>{item.title.fr}</p>
                 <span style={{ fontSize: '10px', fontWeight: 600, color: MUTED, whiteSpace: 'nowrap' }}>{item.date.fr ?? item.date}</span>

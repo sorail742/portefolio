@@ -4,7 +4,7 @@ export const skills = [
         icon: "Monitor",
         title: { fr: "Frontend", en: "Frontend" },
         description: { fr: "Interfaces réactives, accessibles et responsive.", en: "Responsive, accessible and reactive interfaces." },
-        items: ["React", "Tailwind CSS", "Vite", "HTML", "CSS"],
+        items: ["React", "Next.js", "Vite"],
     },
     {
         icon: "Smartphone",
@@ -14,27 +14,15 @@ export const skills = [
     },
     {
         icon: "Server",
-        title: { fr: "Backend & temps réel", en: "Backend & real-time" },
-        description: { fr: "API REST, authentification et messagerie en direct.", en: "REST APIs, authentication and live messaging." },
-        items: ["Node.js", "Socket.io"],
+        title: { fr: "Backend", en: "Backend" },
+        description: { fr: "API REST, authentification et architecture modulaire.", en: "REST APIs, authentication and modular architecture." },
+        items: ["Node.js", "NestJS"],
     },
     {
         icon: "Database",
         title: { fr: "Bases de données", en: "Databases" },
-        description: { fr: "Modélisation relationnelle et NoSQL, requêtes performantes.", en: "Relational and NoSQL modelling, efficient queries." },
-        items: ["PostgreSQL", "MySQL", "MariaDB", "MongoDB", "SQLite"],
-    },
-    {
-        icon: "Workflow",
-        title: { fr: "Automatisation", en: "Automation" },
-        description: { fr: "Workflows qui relient vos outils et suppriment les tâches répétitives.", en: "Workflows that connect your tools and remove repetitive work." },
-        items: ["n8n"],
-    },
-    {
-        icon: "GitBranch",
-        title: { fr: "Outils & collaboration", en: "Tools & collaboration" },
-        description: { fr: "Versionnage, revue de code et environnement de travail soigné.", en: "Version control, code review and a clean dev setup." },
-        items: ["GitHub", "VS Code"],
+        description: { fr: "Modélisation relationnelle, requêtes performantes.", en: "Relational modelling, efficient queries." },
+        items: ["PostgreSQL", "MySQL"],
     },
 ];
 

@@ -6,11 +6,6 @@ export const education = [
         date: "2024 - 2027", status: "current",
     },
     {
-        title: { fr: "Formation Automatisation avec n8n", en: "Automation with n8n" },
-        place: { fr: "Certificat obtenu", en: "Certificate earned" },
-        date: { fr: "Mai 2026", en: "May 2026" }, status: "done",
-    },
-    {
         title: { fr: "Formation Cybersécurité & Analyse de données", en: "Cybersecurity & Data Analysis" },
         place: { fr: "Attestation en cours", en: "Certificate in progress" },
         date: { fr: "Avril 2026", en: "April 2026" }, status: "pending",
