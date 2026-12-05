@@ -4,7 +4,7 @@ export const skills = [
         icon: "Monitor",
         title: { fr: "Frontend", en: "Frontend" },
         description: { fr: "Interfaces réactives, accessibles et responsive.", en: "Responsive, accessible and reactive interfaces." },
-        items: ["React", "Next.js", "Vite"],
+        items: ["React", "Next.js"],
     },
     {
         icon: "Smartphone",
