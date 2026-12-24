@@ -14,7 +14,7 @@ export default function Faq() {
   return (
     <section id="faq" className="py-16 md:py-20 px-4">
       <div className="max-w-4xl mx-auto">
-        <SectionTitle number="05" className="mb-4">{t('faq.title')}</SectionTitle>
+        <SectionTitle number="06" className="mb-4">{t('faq.title')}</SectionTitle>
         <p className="text-slate-300 text-lg max-w-2xl mb-10">{t('faq.intro')}</p>
 
         <div className="space-y-4">

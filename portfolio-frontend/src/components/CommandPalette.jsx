@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { Search, Home, User, Code2, Briefcase, Languages, FolderGit2, Mail, FileText, Copy, Github, Linkedin, CornerDownLeft } from 'lucide-react';
+import { Search, Home, User, Code2, Briefcase, Languages, FolderGit2, Milestone, Mail, FileText, Copy, Github, Linkedin, CornerDownLeft } from 'lucide-react';
 import { profile } from '../data/profile';
 import { useLanguage } from '../i18n/LanguageContext';
 
@@ -33,6 +33,7 @@ export default function CommandPalette() {
     { group: t('palette.groups.nav'), label: t('nav.skills'), icon: Code2, action: () => goTo('skills') },
     { group: t('palette.groups.nav'), label: t('nav.services'), icon: Briefcase, action: () => goTo('services') },
     { group: t('palette.groups.nav'), label: t('nav.projects'), icon: FolderGit2, action: () => goTo('projects') },
+    { group: t('palette.groups.nav'), label: t('nav.journey'), icon: Milestone, action: () => goTo('parcours') },
     { group: t('palette.groups.nav'), label: t('nav.contact'), icon: Mail, action: () => goTo('contact') },
     { group: t('palette.groups.actions'), label: t('palette.cv'), icon: FileText, action: () => navigate('/cv') },
     {
