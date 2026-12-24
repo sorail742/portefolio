@@ -11,7 +11,7 @@ export default function CVExportButton() {
 
   const handleDownload = () => {
     const previousTitle = document.title;
-    document.title = 'CV_Sory_Keita'; // nom de fichier proposé par le navigateur
+    document.title = 'KEITA_Sory_CV'; // nom de fichier proposé par le navigateur
     window.print();
     document.title = previousTitle;
   };

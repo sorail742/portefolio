@@ -45,14 +45,12 @@ export default function CVPage() {
         <Link to="/" className="inline-flex items-center gap-2 rounded-full border border-slate-600 bg-cardBg/70 px-5 py-2.5 font-mono font-semibold text-slate-100 shadow-lg transition-colors hover:border-cyanAccent hover:text-cyanAccent">
           <ArrowLeft size={19} /> {t('cv.back')}
         </Link>
-        <h1 className="mt-7 font-display text-4xl sm:text-5xl font-bold text-white">{t('cv.title')}</h1>
-        <p className="mt-2 text-lg text-cyanAccent font-semibold">{t('cv.subtitle')}</p>
       </motion.div>
 
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
+        transition={{ duration: 0.35 }}
         className="pb-32 w-full flex justify-center print:p-0"
       >
         <div className="w-full max-w-[210mm]">
