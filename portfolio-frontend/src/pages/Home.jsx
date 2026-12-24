@@ -2,6 +2,7 @@ import { useState, useCallback } from "react";
 import { AnimatePresence } from "framer-motion";
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
+import TechMarquee from "../components/TechMarquee";
 import About from "../components/About";
 import Skills from "../components/Skills";
 import Services from "../components/Services";
@@ -48,6 +49,7 @@ export default function Home() {
       <CursorSpotlight />
       <Navbar />
       <Hero ready={introDone} />
+      <TechMarquee />
       <About />
       <Skills />
       <Services />

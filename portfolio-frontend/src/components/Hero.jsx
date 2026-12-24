@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, useMotionValue, useSpring, useTransform, useInView, useReducedMotion, animate } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Github, Linkedin, Facebook, Mail, MapPin, Command } from 'lucide-react';
 import { profile } from '../data/profile';
@@ -25,7 +25,7 @@ const nameContainer = {
   show: { transition: { staggerChildren: 0.05 } },
 };
 const letter = {
-  hidden: { opacity: 0, y: 50, rotateX: -90 },
+  hidden: { opacity: 0, y: '70%', rotateX: -70 },
   show: { opacity: 1, y: 0, rotateX: 0, transition: { type: 'spring', damping: 12, stiffness: 150 } },
 };
 const NAME = 'Sory Keita.';
@@ -68,13 +68,46 @@ const Typewriter = ({ texts }) => {
   );
 };
 
+// Compteur animé des chiffres clés, une seule fois à l'arrivée à l'écran.
+// Valeur finale affichée immédiatement si animations réduites.
+const AnimatedCounter = ({ value }) => {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: '-40px' });
+  const reduce = useReducedMotion();
+  const [display, setDisplay] = useState(reduce ? value : 0);
+  useEffect(() => {
+    if (!inView) return;
+    if (reduce) { setDisplay(value); return; }
+    const controls = animate(0, value, {
+      duration: 0.9,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (v) => setDisplay(Math.round(v)),
+    });
+    return () => controls.stop();
+  }, [inView, value, reduce]);
+  return <span ref={ref}>{display}</span>;
+};
+
 export default function Hero({ ready = true }) {
   const { t, tr, lang } = useLanguage();
+  const reduceMotion = useReducedMotion();
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const visualX = useSpring(useTransform(pointerX, [-0.5, 0.5], [-10, 10]), { stiffness: 60, damping: 18 });
+  const visualY = useSpring(useTransform(pointerY, [-0.5, 0.5], [-8, 8]), { stiffness: 60, damping: 18 });
+  const glowX = useSpring(useTransform(pointerX, [-0.5, 0.5], [18, -18]), { stiffness: 40, damping: 20 });
+  const handlePointer = (e) => {
+    if (reduceMotion || !window.matchMedia('(pointer: fine)').matches) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    pointerX.set((e.clientX - rect.left) / rect.width - 0.5);
+    pointerY.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
   return (
-    <section id="home" className="min-h-screen flex items-center pt-28 pb-16 lg:pt-24 lg:pb-20 px-4 relative overflow-x-clip">
+    <section id="home" onMouseMove={handlePointer} className="min-h-screen flex items-center pt-28 pb-16 lg:pt-24 lg:pb-20 px-4 relative overflow-x-clip">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {/* Glow Effects */}
         <motion.div
+          style={{ x: glowX }}
           animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.4, 0.3] }}
           transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
           className="absolute top-1/4 left-1/4 w-96 h-96 bg-cyanAccent/5 rounded-full blur-3xl">
@@ -173,7 +206,7 @@ export default function Hero({ ready = true }) {
           <motion.div variants={item} className="grid grid-cols-3 gap-3 sm:gap-4 mt-12 max-w-xl">
             {stats.map((stat) => (
               <div key={stat.key} className="card-elevated h-full rounded-2xl border border-slate-700/60 bg-cardBg/70 p-4">
-                <div className="text-3xl md:text-4xl font-bold font-display text-cyanAccent">{stat.value}</div>
+                <div className="text-3xl md:text-4xl font-bold font-display text-cyanAccent"><AnimatedCounter value={stat.value} /></div>
                 <div className="text-xs md:text-sm text-slate-300 mt-1 leading-snug">{t(`hero.stats.${stat.key}`)}</div>
               </div>
             ))}
@@ -184,7 +217,8 @@ export default function Hero({ ready = true }) {
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={ready ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
-          transition={{ duration: 1, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          style={{ x: visualX, y: visualY }}
           className="hidden lg:block"
         >
           <HeroVisual />

@@ -166,3 +166,30 @@ html { scrollbar-color: #00d4ff55 #050b14; }
     margin: 0 !important;
   }
 }
+
+/* Bandeau technologies : défilement continu en transform, pause au survol */
+@keyframes tech-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.tech-marquee { animation: tech-marquee 32s linear infinite; will-change: transform; }
+.tech-marquee:hover { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .tech-marquee { animation: none; }
+}
+
+/* Halo qui suit le curseur sur les cartes projets (variables posées en JS) */
+.card-spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 212, 255, 0.14), transparent 65%);
+}
+.card-spotlight:hover::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .card-spotlight::after { transition: none; }
+}

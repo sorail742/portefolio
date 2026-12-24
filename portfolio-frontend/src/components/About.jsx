@@ -30,8 +30,8 @@ export default function About() {
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, margin: '-60px' }}
           className="grid lg:grid-cols-[1.4fr_1fr] gap-12 lg:gap-16 items-start"
         >
           <div>
@@ -100,10 +100,10 @@ export default function About() {
             return (
               <motion.div
                 key={item.title.fr}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.07 }}
+                initial={{ opacity: 0, y: 34, scale: 0.98 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ type: 'spring', stiffness: 240, damping: 24, delay: idx * 0.07 }}
                 className={`card-elevated group flex h-full gap-4 p-5 rounded-xl bg-cardBg/80 backdrop-blur-sm border border-slate-700/60 ${style.border} hover:-translate-y-1 transition-all`}
               >
                 <div className={`shrink-0 w-11 h-11 rounded-lg flex items-center justify-center ${style.bg} ${style.color}`}>
