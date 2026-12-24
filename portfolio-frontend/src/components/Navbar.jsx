@@ -29,7 +29,7 @@ export default function Navbar() {
       },
       { rootMargin: '-45% 0px -50% 0px' }
     );
-    ['home', 'about', 'skills', 'services', 'projects', 'contact'].forEach((id) => {
+    ['home', 'about', 'skills', 'services', 'projects', 'parcours', 'contact'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
@@ -45,6 +45,7 @@ export default function Navbar() {
     { name: t('nav.skills'), path: '/#skills' },
     { name: t('nav.services'), path: '/#services' },
     { name: t('nav.projects'), path: '/#projects' },
+    { name: t('nav.journey'), path: '/#parcours' },
     { name: t('nav.contact'), path: '/#contact' },
   ];
 
@@ -60,7 +61,7 @@ export default function Navbar() {
               className="text-cyanAccent ml-1"
             >_</motion.span>
           </Link>
-          <div className="hidden lg:flex space-x-7 items-center">
+          <div className="hidden lg:flex space-x-5 items-center">
             {navLinks.map((link) => (
               <a key={link.name} href={link.path} className={`${linkClass(link.path)} font-mono text-sm transition-colors`}>
                 {link.name}

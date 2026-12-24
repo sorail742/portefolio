@@ -7,7 +7,9 @@ import About from "../components/About";
 import Skills from "../components/Skills";
 import Services from "../components/Services";
 import Projects from "../components/Projects";
+import Journey from "../components/Journey";
 import Faq from "../components/Faq";
+import WhatsAppButton from "../components/WhatsAppButton";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 import TechBackground from "../components/TechBackground";
@@ -55,10 +57,12 @@ export default function Home() {
       <Skills />
       <Services />
       <Projects />
+      <Journey />
       <Faq />
       <Contact />
       <Footer />
       <ScrollToTop />
+      <WhatsAppButton />
     </div>
   );
 }

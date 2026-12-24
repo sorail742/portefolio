@@ -1,7 +1,8 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import { MotionConfig, AnimatePresence, motion } from "framer-motion";
 import Home from "./pages/Home";
+import NotFound from "./pages/NotFound";
 import CommandPalette from "./components/CommandPalette";
 import { LanguageProvider } from "./i18n/LanguageContext";
 
@@ -25,7 +26,7 @@ function AnimatedRoutes() {
           <Routes location={location}>
             <Route path="/" element={<Home />} />
             <Route path="/cv" element={<CVPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </motion.div>

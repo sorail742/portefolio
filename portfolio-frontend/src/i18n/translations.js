@@ -4,7 +4,7 @@ export const translations = {
     fr: {
         nav: {
             home: "Accueil", about: "À propos", skills: "Compétences", services: "Services",
-            projects: "Projets", contact: "Contact", cv: "Voir CV",
+            projects: "Projets", journey: "Parcours", contact: "Contact", cv: "Voir CV",
             openMenu: "Ouvrir le menu", closeMenu: "Fermer le menu", switchLang: "Switch to English",
         },
         intro: {
@@ -88,6 +88,19 @@ export const translations = {
             desktop: "Version desktop",
             mobile: "Version mobile",
         },
+        journey: {
+            title: "Mon parcours",
+            intro: "Les dates qui comptent, dans l'ordre : études, formations, stage en entreprise et missions freelance. Tout est vérifiable dans mon CV.",
+            items: [
+                { date: "2024 - 2027", title: "Licence Informatique", place: "Université de Labé", text: "Cursus en informatique, aujourd'hui en 3e année. Les fondations : algorithmique, bases de données, systèmes et développement logiciel." },
+                { date: "Juin 2025", title: "Attestation Bases de la sécurité informatique", place: "Orange Digital", text: "Première attestation obtenue, sur les réflexes de sécurité à appliquer dans chaque application livrée." },
+                { date: "Vacances 2025", title: "Formation Full-Stack React, Node.js et MongoDB", place: "Simplon, Université de Labé", text: "Formation intensive du front-end au back-end, qui a ancré ma pratique de React et des API Node.js." },
+                { date: "Avril 2026", title: "Formation Cybersécurité et analyse de données", place: "Attestation en cours", text: "Approfondissement en sécurité applicative et en analyse de données, pour livrer des produits plus fiables." },
+                { date: "13 juillet au 15 octobre 2026", title: "Stage développeur Full-Stack", place: "ELNEX", text: "Développement d'applications et de services backend avec Node.js, NestJS, Next.js et PostgreSQL, travail en équipe avec Git et GitLab." },
+                { date: "12 au 14 novembre 2026", title: "Intelligence artificielle et apprentissage automatique", place: "IndabaX Guinée, Université de Labé", text: "Trois jours dédiés à l'IA et au machine learning, au contact de la communauté guinéenne du domaine." },
+                { date: "Aujourd'hui", title: "Développeur Full-Stack freelance", place: "Labé, Guinée et télétravail", text: "Conception, développement et maintenance d'applications web et mobiles pour des clients, de l'idée à la mise en ligne. 10 projets réalisés à ce jour." },
+            ],
+        },
         faq: {
             title: "Questions fréquentes",
             intro: "Les réponses aux questions que les recruteurs et les clients me posent le plus souvent, avant même de m'écrire.",
@@ -151,13 +164,20 @@ export const translations = {
             switchLang: "Switch to English",
         },
         scrollTop: "Retour en haut",
+        whatsapp: { label: "Écrire à Sory Keita sur WhatsApp" },
+        notFound: {
+            title: "Cette page n'existe pas",
+            text: "L'adresse demandée ne correspond à aucune page du portfolio. Elle a peut-être été déplacée, ou le lien contient une erreur. Repartez de l'accueil, tout y est.",
+            home: "Retour à l'accueil",
+            cv: "Voir mon CV",
+        },
         cv: { back: "Retour au portfolio", download: "Télécharger en PDF", print: "Imprimer", downloadHint: "Choisissez « Enregistrer au format PDF » dans la fenêtre d'impression", title: "CV de Sory Keita", subtitle: "Développeur Full-Stack & Mobile, Labé, Guinée" },
     },
 
     en: {
         nav: {
             home: "Home", about: "About", skills: "Skills", services: "Services",
-            projects: "Projects", contact: "Contact", cv: "View CV",
+            projects: "Projects", journey: "Journey", contact: "Contact", cv: "View CV",
             openMenu: "Open menu", closeMenu: "Close menu", switchLang: "Passer en français",
         },
         intro: {
@@ -241,6 +261,19 @@ export const translations = {
             desktop: "Desktop version",
             mobile: "Mobile version",
         },
+        journey: {
+            title: "My journey",
+            intro: "The dates that matter, in order: studies, training, an internship in a company and freelance work. Everything here is verifiable in my CV.",
+            items: [
+                { date: "2024 - 2027", title: "Bachelor's degree in Computer Science", place: "University of Labé", text: "Computer science degree, now in my third year. The foundations: algorithms, databases, systems and software development." },
+                { date: "June 2025", title: "IT Security Fundamentals certificate", place: "Orange Digital", text: "My first certificate, on the security reflexes to apply in every application I ship." },
+                { date: "Summer 2025", title: "Full-Stack training: React, Node.js and MongoDB", place: "Simplon, University of Labé", text: "Intensive training from front-end to back-end, which anchored my React and Node.js API practice." },
+                { date: "April 2026", title: "Cybersecurity and data analysis training", place: "Certificate in progress", text: "Going deeper into application security and data analysis, to ship more reliable products." },
+                { date: "13 July to 15 October 2026", title: "Full-Stack developer internship", place: "ELNEX", text: "Building applications and backend services with Node.js, NestJS, Next.js and PostgreSQL, working in a team with Git and GitLab." },
+                { date: "12 to 14 November 2026", title: "Artificial intelligence and machine learning", place: "IndabaX Guinea, University of Labé", text: "Three days dedicated to AI and machine learning, with the Guinean community in the field." },
+                { date: "Today", title: "Freelance Full-Stack developer", place: "Labé, Guinea and remote", text: "Designing, building and maintaining web and mobile applications for clients, from idea to launch. 10 projects built so far." },
+            ],
+        },
         faq: {
             title: "Frequently asked questions",
             intro: "Answers to the questions recruiters and clients ask me most often, before they even write to me.",
@@ -286,6 +319,19 @@ export const translations = {
             sent: "Message sent!",
             error: "Sending failed",
             send: "Send",
+            nameLabel: "Your name",
+            emailLabel: "Your email",
+            messageLabel: "Your message",
+            errors: {
+                name: "Please enter your name (at least 2 characters).",
+                email: "Please enter a valid email address, for example name@example.com.",
+                message: "Please describe what you need in a few words (at least 10 characters).",
+                summary: "Some fields need fixing before sending.",
+            },
+            successText: "Thank you, your message is on its way. I will get back to you quickly.",
+            errorText: "Sending failed. Your message is not lost: write to me directly by email or on WhatsApp below.",
+            fallback: "Or write to me directly:",
+            whatsapp: "WhatsApp",
         },
         footer: {
             role: "Full-Stack & Mobile Developer",
@@ -304,6 +350,13 @@ export const translations = {
             switchLang: "Passer en français",
         },
         scrollTop: "Back to top",
+        whatsapp: { label: "Message Sory Keita on WhatsApp" },
+        notFound: {
+            title: "This page does not exist",
+            text: "The address you requested does not match any page on this portfolio. It may have moved, or the link may contain a typo. Head back to the home page, everything is there.",
+            home: "Back to home",
+            cv: "View my CV",
+        },
         cv: { back: "Back to portfolio", download: "Download as PDF", print: "Print", downloadHint: "Choose “Save as PDF” in the print dialog", title: "Sory Keita — CV", subtitle: "Full-Stack & Mobile Developer, Labé, Guinea" },
     },
 };

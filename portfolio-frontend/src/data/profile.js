@@ -2,6 +2,7 @@ export const profile = {
     name: "Sory Keita",
     email: "keithsorail@gmail.com",
     phone: "+224 624 284 874",
+    whatsapp: "224624284874",
     location: { fr: "Labé, Guinée", en: "Labé, Guinea" },
     availability: [
         { fr: "Emploi (CDI / CDD)", en: "Full-time / contract roles" },
