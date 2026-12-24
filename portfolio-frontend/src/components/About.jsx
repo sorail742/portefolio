@@ -63,7 +63,7 @@ export default function About() {
                 <img
                   src="/profile.png"
                   alt="Sory Keita, développeur Full-Stack et Mobile à Labé, en Guinée"
-                  loading="lazy"
+                  loading="lazy" decoding="async" width="1086" height="1448"
                   className="w-full h-full object-cover object-[50%_30%] group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-darkBg/90 via-transparent to-transparent" />
@@ -84,7 +84,7 @@ export default function About() {
               {facts.map(({ Icon, label, value }) => (
                 <div key={label} className="card-elevated h-full p-4 rounded-xl bg-cardBg/80 backdrop-blur-sm border border-slate-700/60 hover:border-cyanAccent/50 transition-colors">
                   <Icon size={18} className="text-cyanAccent mb-2" />
-                  <p className="text-[11px] uppercase tracking-wider text-slate-500 font-mono">{label}</p>
+                  <p className="text-[11px] uppercase tracking-wider text-slate-400 font-mono">{label}</p>
                   <p className="text-sm text-slate-200 mt-0.5 leading-snug">{value}</p>
                 </div>
               ))}

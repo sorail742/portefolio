@@ -36,19 +36,24 @@ export default function CVPage() {
 
   return (
     <div className="min-h-screen bg-darkBg text-slate-100 py-12 px-4 print:p-0 print:bg-white print:min-h-0">
-      <div className="max-w-[210mm] mx-auto mb-8 print:hidden">
-        <Link to="/" className="inline-flex items-center text-cyanAccent hover:text-cyanAccent/80 font-mono transition-colors">
-          <ArrowLeft className="mr-2" size={20} /> {t('cv.back')}
+      <motion.div
+        initial={{ opacity: 0, y: -16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="max-w-[210mm] mx-auto mb-8 print:hidden"
+      >
+        <Link to="/" className="inline-flex items-center gap-2 rounded-full border border-slate-600 bg-cardBg/70 px-5 py-2.5 font-mono font-semibold text-slate-100 shadow-lg transition-colors hover:border-cyanAccent hover:text-cyanAccent">
+          <ArrowLeft size={19} /> {t('cv.back')}
         </Link>
-      </div>
+      </motion.div>
 
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="pb-24 w-full overflow-x-auto flex justify-start md:justify-center p-4 scrollbar-hide print:p-0 print:overflow-visible"
+        transition={{ duration: 0.35 }}
+        className="pb-32 w-full flex justify-center print:p-0"
       >
-        <div style={{ minWidth: "210mm" }}>
+        <div className="w-full max-w-[210mm]">
           <CV />
         </div>
       </motion.div>

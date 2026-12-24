@@ -48,13 +48,13 @@ export default function ProjectModal({ project, onClose }) {
         {project.image ? (
           <div className="relative bg-slate-900 p-6 md:p-10 flex items-end justify-center gap-6">
             <div className="flex-1 max-w-2xl">
-              <div className="flex items-center gap-1.5 text-slate-500 text-xs font-mono mb-2"><Monitor size={14} /> Desktop</div>
-              <img src={project.image} alt={`${project.title} — ${t('modal.desktop')}`} className="w-full rounded-lg border border-slate-700 shadow-2xl" />
+              <div className="flex items-center gap-1.5 text-slate-400 text-xs font-mono mb-2"><Monitor size={14} /> Desktop</div>
+              <img src={project.image} alt={`${project.title} — ${t('modal.desktop')}`} width="1024" height="507" decoding="async" className="w-full rounded-lg border border-slate-700 shadow-2xl" />
             </div>
             {project.mobileImage && (
               <div className="hidden sm:block w-40 shrink-0">
-                <div className="flex items-center gap-1.5 text-slate-500 text-xs font-mono mb-2"><Smartphone size={14} /> Mobile</div>
-                <img src={project.mobileImage} alt={`${project.title} — ${t('modal.mobile')}`} className="w-full rounded-2xl border-2 border-slate-700 shadow-2xl" />
+                <div className="flex items-center gap-1.5 text-slate-400 text-xs font-mono mb-2"><Smartphone size={14} /> Mobile</div>
+                <img src={project.mobileImage} alt={`${project.title} — ${t('modal.mobile')}`} width="431" height="873" decoding="async" className="w-full rounded-2xl border-2 border-slate-700 shadow-2xl" />
               </div>
             )}
           </div>
@@ -68,7 +68,7 @@ export default function ProjectModal({ project, onClose }) {
           <h3 className="text-2xl md:text-3xl font-bold font-display text-slate-100 mb-4">{project.title}</h3>
           <p className="text-slate-300 leading-relaxed mb-6">{tr(project.description)}</p>
 
-          <h4 className="text-sm font-mono text-slate-500 uppercase tracking-wider mb-3">{t('modal.stack')}</h4>
+          <h4 className="text-sm font-mono text-slate-400 uppercase tracking-wider mb-3">{t('modal.stack')}</h4>
           <div className="flex flex-wrap gap-2 mb-8">
             {project.tech.map((tech) => (
               <span key={tech} className="px-3 py-1 rounded-full text-xs font-mono text-greenAccent bg-greenAccent/10 border border-greenAccent/20">{tech}</span>

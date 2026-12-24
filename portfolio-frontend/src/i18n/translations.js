@@ -88,6 +88,36 @@ export const translations = {
             desktop: "Version desktop",
             mobile: "Version mobile",
         },
+        faq: {
+            title: "Questions fréquentes",
+            intro: "Les réponses aux questions que les recruteurs et les clients me posent le plus souvent, avant même de m'écrire.",
+            items: [
+                {
+                    q: "Êtes-vous disponible pour un emploi, du freelance ou un stage ?",
+                    a: "Oui. Je suis disponible pour un emploi en entreprise (CDI ou CDD), pour des missions freelance et pour un stage, sur place ou en télétravail. Écrivez-moi avec votre besoin, je vous réponds rapidement.",
+                },
+                {
+                    q: "Pouvez-vous travailler en télétravail depuis Labé ?",
+                    a: "Oui, je travaille depuis Labé, en Guinée, pour des clients en Guinée et à l'international. Les échanges se font en ligne, avec un avancement visible régulièrement et vos retours intégrés au fur et à mesure.",
+                },
+                {
+                    q: "Quels types de projets réalisez-vous ?",
+                    a: "Des sites vitrines et landing pages, des applications web sur mesure avec comptes utilisateurs et tableaux de bord, des applications mobiles Android et iOS avec Flutter, et des automatisations avec n8n. Mes projets récents couvrent le commerce, les événements, l'agriculture et l'éducation.",
+                },
+                {
+                    q: "Quelles technologies utilisez-vous ?",
+                    a: "React, Next.js et Tailwind CSS pour les interfaces, Node.js et NestJS pour les API, Flutter et Dart pour le mobile, PostgreSQL, MongoDB et SQLite pour les données, et n8n pour automatiser les processus répétitifs.",
+                },
+                {
+                    q: "Comment démarrer un projet avec vous ?",
+                    a: "Écrivez-moi via le formulaire de contact ou par email en décrivant votre besoin, vos objectifs et vos délais. Nous clarifions ensemble le périmètre, puis la maquette, les choix techniques et le planning sont validés avant le développement.",
+                },
+                {
+                    q: "En combien de temps répondez-vous ?",
+                    a: "Je réponds rapidement aux messages reçus via le formulaire de contact et par email. Pour un projet, décrivez votre besoin et vos délais dès le premier message : cela me permet de vous répondre avec une proposition claire.",
+                },
+            ],
+        },
         contact: {
             title: "Travaillons ensemble",
             intro: "Vous recrutez, vous avez un projet freelance ou une offre de stage ? Décrivez-moi votre besoin, je vous réponds rapidement.",
@@ -121,7 +151,7 @@ export const translations = {
             switchLang: "Switch to English",
         },
         scrollTop: "Retour en haut",
-        cv: { back: "Retour au portfolio", download: "Télécharger en PDF", downloadHint: "Choisissez « Enregistrer au format PDF » dans la fenêtre d'impression" },
+        cv: { back: "Retour au portfolio", download: "Télécharger en PDF", print: "Imprimer", downloadHint: "Choisissez « Enregistrer au format PDF » dans la fenêtre d'impression", title: "CV de Sory Keita", subtitle: "Développeur Full-Stack & Mobile, Labé, Guinée" },
     },
 
     en: {
@@ -211,6 +241,36 @@ export const translations = {
             desktop: "Desktop version",
             mobile: "Mobile version",
         },
+        faq: {
+            title: "Frequently asked questions",
+            intro: "Answers to the questions recruiters and clients ask me most often, before they even write to me.",
+            items: [
+                {
+                    q: "Are you available for a job, freelance work or an internship?",
+                    a: "Yes. I am available for a full-time or contract position, for freelance projects and for an internship, on-site or remote. Write to me with what you need and I will get back to you quickly.",
+                },
+                {
+                    q: "Can you work remotely from Labé?",
+                    a: "Yes, I work from Labé, Guinea, for clients in Guinea and internationally. We communicate online, with regular visible progress and your feedback built in along the way.",
+                },
+                {
+                    q: "What kinds of projects do you build?",
+                    a: "Showcase websites and landing pages, custom web applications with user accounts and dashboards, Android and iOS mobile apps with Flutter, and automations with n8n. My recent projects cover retail, events, agriculture and education.",
+                },
+                {
+                    q: "Which technologies do you use?",
+                    a: "React, Next.js and Tailwind CSS for interfaces, Node.js and NestJS for APIs, Flutter and Dart for mobile, PostgreSQL, MongoDB and SQLite for data, and n8n to automate repetitive workflows.",
+                },
+                {
+                    q: "How do we start a project together?",
+                    a: "Write to me through the contact form or by email, describing your needs, goals and timeline. We clarify the scope together, then the mockup, technical choices and schedule are agreed before development starts.",
+                },
+                {
+                    q: "How quickly do you reply?",
+                    a: "I reply quickly to messages sent through the contact form and by email. For a project, describe your needs and timeline in your first message so I can answer with a clear proposal.",
+                },
+            ],
+        },
         contact: {
             title: "Let's work together",
             intro: "Hiring, have a freelance project or an internship offer? Tell me what you need and I'll get back to you quickly.",
@@ -244,6 +304,6 @@ export const translations = {
             switchLang: "Passer en français",
         },
         scrollTop: "Back to top",
-        cv: { back: "Back to portfolio", download: "Download as PDF", downloadHint: "Choose “Save as PDF” in the print dialog" },
+        cv: { back: "Back to portfolio", download: "Download as PDF", print: "Print", downloadHint: "Choose “Save as PDF” in the print dialog", title: "Sory Keita — CV", subtitle: "Full-Stack & Mobile Developer, Labé, Guinea" },
     },
 };

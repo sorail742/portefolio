@@ -148,6 +148,13 @@ html { scrollbar-color: #00d4ff55 #050b14; }
   .animate-border-spin { animation: none; }
 }
 
+/* Feuille CV : fluide à l'écran (aucun défilement horizontal sur mobile),
+   A4 exacte à l'impression */
+.cv-sheet { padding: 32px 44px; border-radius: 18px; }
+@media (max-width: 640px) {
+  .cv-sheet { padding: 22px 18px; border-radius: 14px; min-height: 0 !important; }
+}
+
 /* Impression du CV : une page A4 sans marges, couleurs conservées */
 @media print {
   @page {
@@ -162,8 +169,14 @@ html { scrollbar-color: #00d4ff55 #050b14; }
     print-color-adjust: exact;
   }
   .cv-sheet {
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    padding: 24px 38px !important;
+    border-radius: 0 !important;
     box-shadow: none !important;
     margin: 0 !important;
+    overflow: hidden !important;
   }
 }
 

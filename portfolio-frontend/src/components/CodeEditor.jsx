@@ -13,14 +13,14 @@ const TYPES = new Set(['INT', 'SERIAL', 'TIMESTAMP', 'VARCHAR']);
 const TOKEN_RE = /(\/\/.*|--.*)|('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")|(@\w+)|\b(\d+)\b|([A-Za-z_]\w*)(?=\s*\()|([A-Za-z_]\w*)|(\s+)|(.)/g;
 
 const COLORS = {
-  comment: 'text-slate-500 italic',
+  comment: 'text-slate-400 italic',
   string: 'text-emerald-300',
   keyword: 'text-pink-400',
   type: 'text-amber-300',
   number: 'text-orange-300',
   fn: 'text-sky-300',
   tag: 'text-cyan-300',
-  punct: 'text-slate-500',
+  punct: 'text-slate-400',
   plain: 'text-slate-200',
 };
 
@@ -116,13 +116,13 @@ export default function CodeEditor({ active: inView }) {
             <span className="w-3 h-3 rounded-full bg-[#febc2e]" />
             <span className="w-3 h-3 rounded-full bg-[#28c840]" />
           </div>
-          <p className="flex-1 text-center text-xs font-mono text-slate-500">sory-keita — {snippet.file}</p>
+          <p className="flex-1 text-center text-xs font-mono text-slate-400">sory-keita — {snippet.file}</p>
         </div>
 
         <div className="flex">
           {/* Explorateur de fichiers */}
           <div className="hidden sm:block w-44 shrink-0 border-r border-slate-700/60 bg-[#0d1426] py-3 text-xs font-mono">
-            <p className="px-4 pb-2 text-[10px] uppercase tracking-widest text-slate-500">{t('skills.editor.explorer')}</p>
+            <p className="px-4 pb-2 text-[10px] uppercase tracking-widest text-slate-400">{t('skills.editor.explorer')}</p>
             <p className="flex items-center gap-1 px-3 py-1 text-slate-300">
               <ChevronDown size={12} /> <Folder size={12} className="text-cyanAccent" /> portfolio
             </p>
@@ -147,7 +147,7 @@ export default function CodeEditor({ active: inView }) {
                   key={s.file}
                   type="button"
                   onClick={() => openFile(i)}
-                  className={`relative flex items-center gap-2 px-3 py-2.5 whitespace-nowrap border-r border-slate-700/60 transition-colors ${i === index ? 'bg-[#0b1120] text-slate-100' : 'text-slate-500 hover:text-slate-300'}`}
+                  className={`relative flex items-center gap-2 px-3 py-2.5 whitespace-nowrap border-r border-slate-700/60 transition-colors ${i === index ? 'bg-[#0b1120] text-slate-100' : 'text-slate-400 hover:text-slate-300'}`}
                 >
                   <span className="w-2 h-2 rounded-full" style={{ backgroundColor: s.color }} />
                   {s.file}
