@@ -59,7 +59,7 @@ export default function ProjectModal({ project, onClose }) {
           </div>
         ) : (
           <div className="relative h-64 group">
-            <ProjectPlaceholder title={project.title} large />
+            <ProjectPlaceholder title={project.title} large subtitle={project.badge ? tr(project.badge) : undefined} />
           </div>
         )}
 
@@ -86,7 +86,7 @@ export default function ProjectModal({ project, onClose }) {
               </a>
             )}
             {(!project.github || project.github === '#') && !project.demo && (
-              <p className="text-slate-500 text-sm font-mono">{t('modal.inProgress')}</p>
+              <p className="text-slate-400 text-sm font-mono">{project.note ? tr(project.note) : t('modal.inProgress')}</p>
             )}
           </div>
         </div>

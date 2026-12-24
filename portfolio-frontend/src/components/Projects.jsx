@@ -22,13 +22,8 @@ export default function Projects() {
     ? projects
     : projects.filter((p) => p.tech.includes(activeFilter));
 
-  // Mosaïque sans trou : sur 3 colonnes, certaines cartes en prennent 2
-  const isFeatured = (idx) => {
-    const n = visibleProjects.length;
-    if (n % 3 === 2) return idx === 0;
-    if (n % 3 === 1 && n > 1) return idx === 0 || idx === n - 1;
-    return false;
-  };
+  // Cartes toutes de même taille dans une rangée : aucune carte élargie,
+  // la grille étire chaque carte à la hauteur de sa rangée.
 
   return (
     <section id="projects" className="py-16 md:py-20 px-4">
@@ -38,7 +33,8 @@ export default function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <SectionTitle number="04" className="mb-8">{t('projects.title')}</SectionTitle>
+          <SectionTitle number="04" className="mb-4">{t('projects.title')}</SectionTitle>
+          <p className="text-slate-300 text-lg max-w-2xl mb-10">{t('projects.intro')}</p>
 
           <div className="flex flex-wrap gap-2 mb-10" role="group" aria-label={t('projects.filterLabel')}>
             {filters.map((filter) => (
@@ -47,7 +43,7 @@ export default function Projects() {
                 type="button"
                 onClick={() => setActiveFilter(filter)}
                 aria-pressed={activeFilter === filter}
-                className={`px-4 py-1.5 rounded-full text-sm font-mono border transition-colors ${activeFilter === filter
+                className={`px-4 py-2 rounded-full text-sm font-mono font-semibold border transition-colors ${activeFilter === filter
                   ? 'bg-cyanAccent text-darkBg border-cyanAccent'
                   : 'border-slate-700 text-slate-400 hover:border-cyanAccent/50 hover:text-cyanAccent'}`}
               >
@@ -56,7 +52,7 @@ export default function Projects() {
             ))}
           </div>
 
-          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">
             <AnimatePresence mode="popLayout">
             {visibleProjects.map((project, idx) => (
               <motion.div
@@ -69,10 +65,10 @@ export default function Projects() {
                 whileHover={{ y: -8, scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => setSelectedProject(project)}
-                className={`${isFeatured(idx) ? 'md:col-span-2' : ''} bg-cardBg relative border border-slate-700/50 rounded-xl flex flex-col group transition-all shadow-xl hover:shadow-[0_0_30px_rgba(0,212,255,0.15)] hover:border-cyanAccent/50 cursor-pointer`}
+                className="card-elevated h-full bg-cardBg relative border border-slate-700/60 rounded-2xl flex flex-col group transition-all hover:border-cyanAccent/60 cursor-pointer overflow-hidden"
               >
                 {/* Project Image or Gradient Placeholder */}
-                <div className={`${isFeatured(idx) ? 'h-56 md:h-72' : 'h-56'} relative flex items-center justify-center overflow-hidden rounded-t-xl group bg-slate-900`}>
+                <div className="h-52 sm:h-56 shrink-0 relative flex items-center justify-center overflow-hidden group bg-slate-900">
 
                   {project.image ? (
                     <>
@@ -87,21 +83,21 @@ export default function Projects() {
                       )}
                     </>
                   ) : (
-                    <ProjectPlaceholder title={project.title} large={isFeatured(idx)} />
+                    <ProjectPlaceholder title={project.title} subtitle={project.badge ? tr(project.badge) : undefined} />
                   )}
                 </div>
 
-                <div className="p-6 flex flex-col flex-grow relative z-10">
-                  <h3 className="text-xl font-bold font-display text-slate-100 mb-3 group-hover:text-cyanAccent transition-colors">
+                <div className="p-6 flex flex-col flex-grow relative z-10 w-full">
+                  <h3 className="text-2xl font-bold font-display text-slate-100 mb-2.5 group-hover:text-cyanAccent transition-colors">
                     {project.title}
                   </h3>
-                  <p className="text-slate-400 text-sm mb-6 line-clamp-4">
+                  <p className="text-slate-300 text-[15px] leading-relaxed mb-5 line-clamp-4">
                     {tr(project.description)}
                   </p>
 
                   <div className="flex flex-wrap gap-2 mb-6">
                     {project.tech.map(tech => (
-                      <span key={tech} className="px-2 py-0.5 rounded text-xs font-mono text-greenAccent bg-greenAccent/10">
+                      <span key={tech} className="px-2.5 py-1 rounded-md text-xs font-mono font-semibold text-greenAccent bg-greenAccent/10 border border-greenAccent/20">
                         {tech}
                       </span>
                     ))}
@@ -109,19 +105,19 @@ export default function Projects() {
 
                   <div className="flex gap-4 mt-auto items-center" onClick={(e) => e.stopPropagation()}>
                     {project.github && project.github !== '#' && (
-                      <a href={project.github} target="_blank" rel="noreferrer" aria-label={`${t('projects.source')} ${project.title}`} className="text-slate-400 hover:text-cyanAccent transition-colors" title={t('modal.sourceCode')}>
+                      <a href={project.github} target="_blank" rel="noreferrer" aria-label={`${t('projects.source')} ${project.title}`} className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-600 text-slate-200 hover:border-cyanAccent hover:text-cyanAccent transition-colors" title={t('modal.sourceCode')}>
                         <Github size={20} />
                       </a>
                     )}
                     {project.demo && (
-                      <a href={project.demo} target="_blank" rel="noreferrer" aria-label={`${t('projects.demo')} ${project.title}`} className="text-slate-400 hover:text-cyanAccent transition-colors" title={t('modal.live')}>
+                      <a href={project.demo} target="_blank" rel="noreferrer" aria-label={`${t('projects.demo')} ${project.title}`} className="flex h-10 w-10 items-center justify-center rounded-full border border-cyanAccent/50 bg-cyanAccent/10 text-cyanAccent hover:bg-cyanAccent hover:text-darkBg transition-colors" title={t('modal.live')}>
                         <ExternalLink size={20} />
                       </a>
                     )}
                     <button
                       type="button"
                       onClick={() => setSelectedProject(project)}
-                      className="ml-auto inline-flex items-center gap-1.5 text-sm font-mono text-slate-400 hover:text-cyanAccent transition-colors"
+                      className="ml-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-slate-600 text-sm font-mono font-semibold text-slate-200 hover:border-cyanAccent hover:text-cyanAccent transition-colors"
                     >
                       {t('projects.details')} <Maximize2 size={14} />
                     </button>

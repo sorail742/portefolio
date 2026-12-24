@@ -19,8 +19,8 @@ export const translations = {
         hero: {
             badge: "Disponible · Emploi, freelance & stage",
             hello: "Hello World, je suis",
-            roles: ["Développeur Full-Stack", "Développeur Mobile", "Freelance React & Node", "Étudiant L3 Informatique"],
-            tagline: "Je conçois des applications web et mobiles rapides, fiables et agréables à utiliser — de l'interface jusqu'à l'API et la base de données.",
+            roles: ["Développeur Full-Stack & Mobile", "Freelance React, Node & Flutter", "Développeur en Guinée", "Étudiant L3 Informatique"],
+            tagline: "Moi, c'est Sory Keita. Je conçois des applications web et mobiles rapides, fiables et agréables à utiliser, de l'interface jusqu'à l'API et la base de données, pour des clients en Guinée et en télétravail.",
             remote: "Ouvert au télétravail",
             ctaProjects: "Voir mes projets",
             ctaCv: "Voir mon CV",
@@ -33,7 +33,7 @@ export const translations = {
             p1: "Je suis développeur Full-Stack & Mobile basé à Labé, en Guinée, et étudiant en 3ème année de Licence Informatique à l'Université de Labé. J'aime transformer une idée en produit concret : une interface soignée, une API solide et une base de données bien pensée.",
             p2a: "Au quotidien, je travaille avec ",
             p2b: ", et j'automatise des processus avec ",
-            p2c: ". J'ai conçu plusieurs applications complètes — santé, e-commerce agricole, intégration des migrants, gestion d'entreprise — ce qui m'a appris à mener un projet de bout en bout.",
+            p2c: ". J'ai conçu plusieurs applications complètes : gestion de stock et comptabilité hors connexion pour les commerces, site vitrine d'entreprise, e-commerce agricole, intégration des migrants. Chaque projet m'a appris à livrer un produit complet, de l'idée à la mise en ligne.",
             and: "et",
             p3a: "Aujourd'hui, je suis ouvert à un ",
             p3job: "poste en entreprise",
@@ -63,7 +63,7 @@ export const translations = {
         },
         services: {
             title: "Ce que je peux faire pour vous",
-            intro: "Entreprise, startup ou indépendant : je vous accompagne de l'idée à la mise en ligne, en mission freelance ou au sein de votre équipe.",
+            intro: "Entreprise, startup ou indépendant, en Guinée ou ailleurs : je vous accompagne de l'idée à la mise en ligne, en mission freelance ou au sein de votre équipe.",
             process: "Comment je travaille",
             ctaTitle: "Un projet ou un poste à pourvoir ?",
             ctaText: "Parlons-en : je suis disponible pour un emploi, du freelance ou un stage.",
@@ -71,6 +71,7 @@ export const translations = {
         },
         projects: {
             title: "Projets récents",
+            intro: "Des produits réels, pensés pour des usages réels : commerce, entreprise, agriculture, éducation. Cliquez sur un projet pour voir le détail.",
             all: "Tous",
             filterLabel: "Filtrer les projets par technologie",
             details: "Détails",
@@ -140,8 +141,8 @@ export const translations = {
         hero: {
             badge: "Available · Full-time, freelance & internship",
             hello: "Hello World, I'm",
-            roles: ["Full-Stack Developer", "Mobile Developer", "Freelance React & Node", "Computer Science Student"],
-            tagline: "I build fast, reliable and enjoyable web and mobile applications — from the interface all the way to the API and the database.",
+            roles: ["Full-Stack & Mobile Developer", "Freelance React, Node & Flutter", "Developer in Guinea", "Computer Science Student"],
+            tagline: "I'm Sory Keita. I build fast, reliable and enjoyable web and mobile applications, from the interface all the way to the API and the database, for clients in Guinea and remotely worldwide.",
             remote: "Open to remote work",
             ctaProjects: "View my projects",
             ctaCv: "View my CV",
@@ -154,7 +155,7 @@ export const translations = {
             p1: "I'm a Full-Stack & Mobile developer based in Labé, Guinea, and a third-year Computer Science student at the University of Labé. I love turning an idea into a real product: a polished interface, a solid API and a well-designed database.",
             p2a: "Day to day, I work with ",
             p2b: ", and I automate workflows with ",
-            p2c: ". I've built several complete applications — healthcare, agricultural e-commerce, migrant integration, business management — which taught me how to deliver a project end to end.",
+            p2c: ". I have built several complete applications: offline stock management and accounting for shops, a company showcase website, agricultural e-commerce and migrant integration. Each project taught me to ship a complete product, from idea to launch.",
             and: "and",
             p3a: "I'm currently open to a ",
             p3job: "full-time position",
@@ -184,7 +185,7 @@ export const translations = {
         },
         services: {
             title: "What I can do for you",
-            intro: "Company, startup or independent professional: I'll take you from idea to launch, as a freelancer or as part of your team.",
+            intro: "Company, startup or independent professional, in Guinea or anywhere else: I will take you from idea to launch, as a freelancer or as part of your team.",
             process: "How I work",
             ctaTitle: "Have a project or an open position?",
             ctaText: "Let's talk: I'm available for full-time roles, freelance work or an internship.",
@@ -192,6 +193,7 @@ export const translations = {
         },
         projects: {
             title: "Recent projects",
+            intro: "Real products built for real needs: retail, business, agriculture and education. Click a project to see the details.",
             all: "All",
             filterLabel: "Filter projects by technology",
             details: "Details",

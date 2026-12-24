@@ -12,9 +12,11 @@ export default function IntroLoader({ onFinish }) {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const lineTimer = setInterval(() => setVisibleLines((n) => Math.min(n + 1, bootLines.length)), 380);
-    const progressTimer = setInterval(() => setProgress((p) => Math.min(p + 4, 100)), 60);
-    const endTimer = setTimeout(onFinish, 1900);
+    const lineTimer = setInterval(() => setVisibleLines((n) => Math.min(n + 1, bootLines.length)), 260);
+    const progressTimer = setInterval(() => setProgress((p) => Math.min(p + 5, 100)), 45);
+    // Court volontairement : le contenu principal doit apparaître vite,
+    // pour les visiteurs mobiles comme pour les moteurs de recherche.
+    const endTimer = setTimeout(onFinish, 1250);
     const skip = () => onFinish();
     window.addEventListener('keydown', skip);
     window.addEventListener('pointerdown', skip);
