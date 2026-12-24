@@ -86,13 +86,13 @@ export default function Projects() {
 
                   {project.image ? (
                     <>
-                      <img src={project.image} alt={project.title} loading="lazy" className="absolute inset-0 w-full h-full object-cover object-top opacity-70 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700" />
+                      <img src={project.image} alt={`Capture du projet ${project.title}`} loading="lazy" decoding="async" width="1024" height="507" className="absolute inset-0 w-full h-full object-cover object-top opacity-70 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700" />
                       <div className="absolute inset-0 bg-slate-900/30 group-hover:bg-transparent transition-colors duration-500"></div>
 
                       {/* Premium Mobile Overlay */}
                       {project.mobileImage && (
                         <div className="absolute -bottom-4 right-4 w-16 h-32 md:w-24 md:h-48 bg-black rounded-xl border-2 border-slate-700/50 shadow-2xl overflow-hidden transform rotate-[-5deg] group-hover:rotate-0 group-hover:scale-110 group-hover:-translate-y-2 transition-all duration-500 z-20">
-                          <img src={project.mobileImage} alt={`${project.title} mobile`} loading="lazy" className="w-full h-full object-cover object-top opacity-90 group-hover:opacity-100" />
+                          <img src={project.mobileImage} alt={`Capture mobile du projet ${project.title}`} loading="lazy" decoding="async" width="431" height="873" className="w-full h-full object-cover object-top opacity-90 group-hover:opacity-100" />
                         </div>
                       )}
                     </>

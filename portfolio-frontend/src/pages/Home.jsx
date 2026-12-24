@@ -7,6 +7,7 @@ import About from "../components/About";
 import Skills from "../components/Skills";
 import Services from "../components/Services";
 import Projects from "../components/Projects";
+import Faq from "../components/Faq";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 import TechBackground from "../components/TechBackground";
@@ -54,6 +55,7 @@ export default function Home() {
       <Skills />
       <Services />
       <Projects />
+      <Faq />
       <Contact />
       <Footer />
       <ScrollToTop />

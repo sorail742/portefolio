@@ -117,7 +117,7 @@ export default function CommandPalette() {
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center px-4 border-b border-slate-700">
-                <Search size={18} className="text-slate-500" />
+                <Search size={18} className="text-slate-400" />
                 <input
                   ref={inputRef}
                   value={query}
@@ -126,11 +126,11 @@ export default function CommandPalette() {
                   placeholder={t('palette.search')}
                   className="flex-1 bg-transparent px-3 py-4 text-slate-200 placeholder-slate-500 focus:outline-none font-mono text-sm"
                 />
-                <kbd className="text-[10px] font-mono text-slate-500 border border-slate-700 rounded px-1.5 py-0.5">ESC</kbd>
+                <kbd className="text-[10px] font-mono text-slate-400 border border-slate-700 rounded px-1.5 py-0.5">ESC</kbd>
               </div>
               <ul className="max-h-80 overflow-y-auto py-2">
                 {filtered.length === 0 && (
-                  <li className="px-4 py-6 text-center text-slate-500 text-sm font-mono">{t('palette.empty')}</li>
+                  <li className="px-4 py-6 text-center text-slate-400 text-sm font-mono">{t('palette.empty')}</li>
                 )}
                 {filtered.map((command, idx) => {
                   const showGroup = command.group !== lastGroup;
@@ -139,7 +139,7 @@ export default function CommandPalette() {
                   return (
                     <React.Fragment key={command.label}>
                       {showGroup && (
-                        <li className="px-4 pt-3 pb-1 text-[11px] uppercase tracking-wider text-slate-500 font-mono">{command.group}</li>
+                        <li className="px-4 pt-3 pb-1 text-[11px] uppercase tracking-wider text-slate-400 font-mono">{command.group}</li>
                       )}
                       <li>
                         <button

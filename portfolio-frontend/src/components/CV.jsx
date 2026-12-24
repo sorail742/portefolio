@@ -9,25 +9,28 @@ import { profile } from '../data/profile';
 const TEXT = '#1f2937';
 const HEADING = '#111827';
 const MUTED = '#4b5563';
+const ACCENT = '#0e7490';
 const FONT = '"Inter Variable", Arial, sans-serif';
 
 // Projets mis en avant dans le CV, avec un résumé court
 const cvProjects = {
-  Marka: "Générateur de logo, de signature et de nom d'entreprise, avec studio de création (25 formats, groupes, historique) et exports.",
-  'Cultivateur Market': "Marketplace reliant producteurs locaux et consommateurs : gestion d'inventaire, panier et paiements sécurisés.",
-  BCAConnect: "Application de gestion d'entreprise : notifications, rapports de litiges et tableau de bord exécutif.",
+  Mizan: "Gestion de stock et comptabilité 100 % hors connexion pour commerces et pharmacies en Guinée (Flutter, Dart, SQLite) : caisse, stock, clients, rapports.",
+  Projekta: "Site vitrine d'une entreprise numérique à Conakry, en ligne : développement web et mobile, design et formation (Next.js, TypeScript, Tailwind CSS).",
+  'Mon Grand Jour': "Plateforme guinéenne des grands événements : prestataires, invitations digitales avec RSVP, cagnotte, budget et checklist (Next.js, NestJS, PostgreSQL, Prisma).",
+  'Pépé Shop': "E-commerce pour une boutique de vêtements : application mobile Flutter, API NestJS sécurisée, prix en francs guinéens, paiement à la livraison.",
 };
 
 const languages = [
   { name: 'Français', level: 'courant' },
   { name: 'Malinké', level: 'natif' },
+  { name: 'Anglais', level: 'technique' },
 ];
 
 const interests = ['Veille technologique', 'Open source', 'Systèmes embarqués', 'DevOps', 'Data'];
 
 function SectionTitle({ children }) {
   return (
-    <h2 style={{ fontFamily: FONT, fontSize: '13px', fontWeight: 800, letterSpacing: '0.5px', textTransform: 'uppercase', color: HEADING, margin: 0 }}>
+    <h2 style={{ fontFamily: FONT, fontSize: '13px', fontWeight: 800, letterSpacing: '0.5px', textTransform: 'uppercase', color: ACCENT, margin: 0, paddingBottom: '4px', borderBottom: '2px solid #cffafe' }}>
       {children}
     </h2>
   );
@@ -40,37 +43,39 @@ const CV = forwardRef((props, ref) => (
     ref={ref}
     className="cv-sheet"
     style={{
-      width: '210mm', height: '297mm', backgroundColor: '#ffffff', fontFamily: FONT, color: TEXT,
+      width: '100%', maxWidth: '210mm', minHeight: '297mm', backgroundColor: '#ffffff', fontFamily: FONT, color: TEXT,
       boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)', margin: '0 auto', overflow: 'hidden',
-      boxSizing: 'border-box', padding: '32px 44px',
+      boxSizing: 'border-box',
     }}
   >
-    {/* En-tête : nom, titre, disponibilité et photo rectangulaire */}
-    <header style={{ display: 'flex', justifyContent: 'space-between', gap: '24px', marginBottom: '16px' }}>
+    <div aria-hidden="true" style={{ height: '6px', borderRadius: '999px', background: 'linear-gradient(90deg,#00d4ff,#22c55e)', marginBottom: '16px' }} />
+    {/* En-tête : nom, titre, disponibilité et photo */}
+    <header style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '20px', marginBottom: '14px' }}>
       <div>
         <h1 style={{ fontFamily: FONT, fontSize: '32px', fontWeight: 900, letterSpacing: '-0.5px', color: HEADING, margin: 0, lineHeight: 1.05 }}>Sory KEITA</h1>
-        <p style={{ fontSize: '15px', fontWeight: 600, color: MUTED, margin: '6px 0 10px 0' }}>Développeur Full-Stack &amp; Mobile</p>
+        <p style={{ fontSize: '16px', fontWeight: 700, color: ACCENT, margin: '6px 0 10px 0' }}>Développeur Full-Stack &amp; Mobile</p>
         <p style={{ fontSize: '11.5px', color: TEXT, margin: 0 }}>Disponible : emploi (CDI / CDD), missions freelance, stage</p>
       </div>
-      <img src="/profile.png" alt="Sory Keita" style={{ width: '92px', height: '112px', objectFit: 'cover', flexShrink: 0 }} />
+      <img src="/profile.png" alt="Sory Keita, développeur Full-Stack et Mobile à Labé, en Guinée" width="1086" height="1448" fetchPriority="high" style={{ width: '92px', height: '112px', objectFit: 'cover', flexShrink: 0, borderRadius: '10px' }} />
     </header>
 
     {/* Coordonnées : texte simple, sans icônes */}
-    <p style={{ fontSize: '11px', color: MUTED, margin: '0 0 20px 0', lineHeight: 1.6 }}>
+    <p style={{ fontSize: '11px', color: MUTED, margin: '0 0 14px 0', lineHeight: 1.6 }}>
       <a href={`mailto:${profile.email}`} style={linkStyle}>{profile.email}</a>
-      {' | '}{profile.phone}
+      {' | '}<a href={`tel:${profile.phone.replace(/\s/g, '')}`} style={linkStyle}>{profile.phone}</a>
       {' | '}{profile.location.fr}
       {' | '}<a href={profile.socials.github} style={linkStyle}>github.com/sorail742</a>
+      {' | '}<a href={profile.socials.linkedin} style={linkStyle}>LinkedIn</a>
       {' | '}<a href="https://portefolio-six-chi.vercel.app/" style={linkStyle}>portefolio-six-chi.vercel.app</a>
     </p>
 
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '11px' }}>
       <section>
         <SectionTitle>Profil</SectionTitle>
         <p style={{ fontSize: '11.5px', lineHeight: 1.6, margin: '8px 0 0 0' }}>
           Développeur Full-Stack &amp; Mobile autodidacte, étudiant en <strong>3ème année de Licence Informatique</strong> à l'Université de Labé.
           Je conçois des applications web et mobiles complètes, de l'interface React ou Flutter jusqu'à l'API Node.js et la base de données,
-          dans des domaines variés : santé, agriculture, gestion d'entreprise. Je cherche à mettre ces compétences au service d'une équipe
+          dans des domaines variés : commerce, événements, agriculture, gestion d'entreprise. Je cherche à mettre ces compétences au service d'une équipe
           ou de vos projets, en poste, en freelance ou en stage.
         </p>
       </section>
@@ -102,7 +107,7 @@ const CV = forwardRef((props, ref) => (
       <section>
         <SectionTitle>Projets récents</SectionTitle>
         {projects.filter((p) => cvProjects[p.title]).map((p) => (
-          <div key={p.title} style={{ marginTop: '8px' }}>
+          <div key={p.title} style={{ marginTop: '6px' }}>
             <h3 style={{ fontFamily: FONT, fontSize: '12.5px', fontWeight: 700, color: HEADING, margin: 0 }}>{p.title}</h3>
             <p style={{ fontSize: '11px', lineHeight: 1.55, margin: '2px 0 0 0' }}>{cvProjects[p.title]}</p>
           </div>
@@ -112,7 +117,7 @@ const CV = forwardRef((props, ref) => (
       <section>
         <SectionTitle>Formation &amp; Certifications</SectionTitle>
         {education.map((item) => (
-          <div key={item.title.fr} style={{ marginTop: '8px' }}>
+          <div key={item.title.fr} style={{ marginTop: '6px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', alignItems: 'baseline' }}>
               <p style={{ fontSize: '11.5px', fontWeight: 700, color: HEADING, margin: 0 }}>{item.title.fr}</p>
               <span style={{ fontSize: '10.5px', fontWeight: 600, color: MUTED, whiteSpace: 'nowrap' }}>{item.date.fr ?? item.date}</span>

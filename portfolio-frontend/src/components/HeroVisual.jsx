@@ -110,7 +110,7 @@ export default function HeroVisual() {
             transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
           />
           <div className="absolute inset-0 rounded-full overflow-hidden bg-darkBg border-4 border-darkBg">
-            <img src="/profile.png" alt="Sory Keita" className="w-full h-full object-cover" />
+            <img src="/profile.png" alt="Sory Keita, développeur Full-Stack et Mobile à Labé, en Guinée" width="1086" height="1448" fetchPriority="high" decoding="async" className="w-full h-full object-cover" />
           </div>
         </div>
 

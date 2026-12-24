@@ -72,8 +72,8 @@ export default function Contact() {
           viewport={{ once: true }}
           className="text-center"
         >
-          <SectionTitle number="05" center className="mb-4">{t('contact.title')}</SectionTitle>
-          <p className="text-slate-400 max-w-xl mx-auto mb-12">
+          <SectionTitle number="06" center className="mb-4">{t('contact.title')}</SectionTitle>
+          <p className="text-slate-300 max-w-xl mx-auto mb-12">
             {t('contact.intro')}
           </p>
 
@@ -82,7 +82,7 @@ export default function Contact() {
               <h3 className="text-xl font-display font-semibold text-slate-200 mb-6">{t('contact.info')}</h3>
               <div className="space-y-4">
                 <div className="flex items-center gap-3">
-                  <a href="mailto:keithsorail@gmail.com" className="flex items-center text-slate-400 hover:text-cyanAccent transition-colors group">
+                  <a href="mailto:keithsorail@gmail.com" className="flex items-center text-slate-300 hover:text-cyanAccent transition-colors group">
                     <Mail className="mr-4 group-hover:scale-110 transition-transform" /> keithsorail@gmail.com
                   </a>
                   <button
@@ -90,21 +90,21 @@ export default function Contact() {
                     onClick={copyEmail}
                     aria-label={t('contact.copyEmail')}
                     title={t('contact.copy')}
-                    className={`p-1.5 rounded border transition-colors ${copied ? 'border-greenAccent text-greenAccent' : 'border-slate-700 text-slate-500 hover:text-cyanAccent hover:border-cyanAccent/50'}`}
+                    className={`p-1.5 rounded border transition-colors ${copied ? 'border-greenAccent text-greenAccent' : 'border-slate-700 text-slate-400 hover:text-cyanAccent hover:border-cyanAccent/50'}`}
                   >
                     {copied ? <Check size={14} /> : <Copy size={14} />}
                   </button>
                 </div>
-                <a href="tel:+224624284874" className="flex items-center text-slate-400 hover:text-cyanAccent transition-colors group">
+                <a href="tel:+224624284874" className="flex items-center text-slate-300 hover:text-cyanAccent transition-colors group">
                   <Smartphone className="mr-4 group-hover:scale-110 transition-transform" /> +224 624 284 874
                 </a>
-                <a href="https://github.com/sorail742" target="_blank" rel="noreferrer" className="flex items-center text-slate-400 hover:text-cyanAccent transition-colors group">
+                <a href="https://github.com/sorail742" target="_blank" rel="noreferrer" className="flex items-center text-slate-300 hover:text-cyanAccent transition-colors group">
                   <Github className="mr-4 group-hover:scale-110 transition-transform" /> github.com/sorail742
                 </a>
-                <a href="https://linkedin.com/in/sory-keita-7434b239a/" target="_blank" rel="noreferrer" className="flex items-center text-slate-400 hover:text-cyanAccent transition-colors group">
+                <a href="https://linkedin.com/in/sory-keita-7434b239a/" target="_blank" rel="noreferrer" className="flex items-center text-slate-300 hover:text-cyanAccent transition-colors group">
                   <Linkedin className="mr-4 group-hover:scale-110 transition-transform" /> LinkedIn
                 </a>
-                <div className="flex items-center text-slate-400">
+                <div className="flex items-center text-slate-300">
                   <MapPin className="mr-4" /> {tr(profile.location)}
                 </div>
               </div>
@@ -120,7 +120,7 @@ export default function Contact() {
                   onChange={handleChange}
                   placeholder={t('contact.name')}
                   required
-                  className="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyanAccent/50 focus:ring-1 focus:ring-cyanAccent/50 transition-all mb-4"
+                  className="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-slate-200 placeholder-slate-400 focus:outline-none focus:border-cyanAccent/50 focus:ring-1 focus:ring-cyanAccent/50 transition-all mb-4"
                 />
                 <input
                   type="email"
@@ -129,7 +129,7 @@ export default function Contact() {
                   onChange={handleChange}
                   placeholder={t('contact.email')}
                   required
-                  className="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyanAccent/50 focus:ring-1 focus:ring-cyanAccent/50 transition-all mb-4"
+                  className="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-slate-200 placeholder-slate-400 focus:outline-none focus:border-cyanAccent/50 focus:ring-1 focus:ring-cyanAccent/50 transition-all mb-4"
                 />
                 <div className="flex flex-wrap gap-2 mb-4" role="radiogroup" aria-label={t('contact.subjectLabel')}>
                   {SUBJECTS.map((subject) => (
@@ -141,7 +141,7 @@ export default function Contact() {
                       onClick={() => setFormData({ ...formData, subject })}
                       className={`px-4 py-1.5 rounded-full text-sm border transition-colors ${formData.subject === subject
                         ? 'bg-cyanAccent text-darkBg border-cyanAccent font-semibold'
-                        : 'border-slate-700 text-slate-400 hover:border-cyanAccent/50 hover:text-cyanAccent'}`}
+                        : 'border-slate-600 text-slate-300 hover:border-cyanAccent/50 hover:text-cyanAccent'}`}
                     >
                       {t(`contact.subjects.${subject}`)}
                     </button>
@@ -154,7 +154,7 @@ export default function Contact() {
                   placeholder={t('contact.message')}
                   required
                   rows="4"
-                  className="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyanAccent/50 focus:ring-1 focus:ring-cyanAccent/50 transition-all resize-none mb-4"
+                  className="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-slate-200 placeholder-slate-400 focus:outline-none focus:border-cyanAccent/50 focus:ring-1 focus:ring-cyanAccent/50 transition-all resize-none mb-4"
                 ></textarea>
 
                 <motion.button

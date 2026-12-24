@@ -129,7 +129,7 @@ export default function Hero({ ready = true }) {
           {/* Photo compacte (mobile et tablette, le grand visuel prend le relais sur desktop) */}
           <motion.div variants={item} className="lg:hidden relative w-28 h-28 mb-7">
             <div className="absolute -inset-[3px] rounded-full bg-[conic-gradient(from_var(--angle),#00d4ff,#22c55e,#3b82f6,#00d4ff)] animate-border-spin" />
-            <img src="/profile.png" alt="Sory Keita, développeur Full-Stack et Mobile à Labé, en Guinée" className="relative w-full h-full rounded-full object-cover border-4 border-darkBg shadow-[0_18px_40px_-12px_rgba(0,212,255,0.45)]" />
+            <img src="/profile.png" alt="Sory Keita, développeur Full-Stack et Mobile à Labé, en Guinée" width="1086" height="1448" fetchPriority="high" decoding="async" className="relative w-full h-full rounded-full object-cover border-4 border-darkBg shadow-[0_18px_40px_-12px_rgba(0,212,255,0.45)]" />
           </motion.div>
           <motion.div variants={item} className="inline-flex items-center gap-2 px-4 py-2 mb-6 rounded-full border border-greenAccent/40 bg-greenAccent/10 text-greenAccent text-sm font-mono font-semibold">
             <span className="relative flex h-2 w-2">
@@ -197,7 +197,7 @@ export default function Hero({ ready = true }) {
             <button
               type="button"
               onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE_EVENT))}
-              className="hidden md:inline-flex items-center gap-1.5 ml-2 px-2.5 py-1 rounded border border-slate-700 text-slate-500 hover:text-cyanAccent hover:border-cyanAccent/50 font-mono text-xs transition-colors"
+              className="hidden md:inline-flex items-center gap-1.5 ml-2 px-2.5 py-1 rounded border border-slate-700 text-slate-400 hover:text-cyanAccent hover:border-cyanAccent/50 font-mono text-xs transition-colors"
             >
               {t('hero.pressKey')} <Command size={12} /> K
             </button>
