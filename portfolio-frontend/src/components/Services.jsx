@@ -18,7 +18,7 @@ export default function Services() {
           viewport={{ once: true }}
         >
           <SectionTitle number="03" className="mb-4">{t('services.title')}</SectionTitle>
-          <p className="text-slate-400 text-lg max-w-2xl mb-12">
+          <p className="text-slate-300 text-lg leading-relaxed max-w-2xl mb-12">
             {t('services.intro')}
           </p>
 
@@ -32,18 +32,18 @@ export default function Services() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.1 }}
-                  className="group relative p-8 rounded-2xl bg-cardBg/60 backdrop-blur-sm border border-slate-700/50 hover:border-cyanAccent/50 transition-colors overflow-hidden"
+                  className="card-elevated group relative h-full p-8 rounded-2xl bg-cardBg/80 backdrop-blur-sm border border-slate-700/60 hover:border-cyanAccent/60 hover:-translate-y-1 transition-all overflow-hidden"
                 >
                   <div className="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-cyanAccent/5 blur-2xl group-hover:bg-cyanAccent/15 transition-colors duration-500" />
                   <div className="relative">
                     <div className="w-12 h-12 mb-5 rounded-xl flex items-center justify-center bg-cyanAccent/10 border border-cyanAccent/20 text-cyanAccent group-hover:scale-110 transition-transform">
                       <Icon size={24} />
                     </div>
-                    <h3 className="text-xl font-bold text-slate-100 mb-3">{tr(service.title)}</h3>
-                    <p className="text-slate-400 leading-relaxed mb-5">{tr(service.description)}</p>
+                    <h3 className="text-2xl font-bold text-slate-100 mb-3">{tr(service.title)}</h3>
+                    <p className="text-slate-300 text-[15px] leading-relaxed mb-6">{tr(service.description)}</p>
                     <div className="flex flex-wrap gap-2">
                       {service.tech.map((tech) => (
-                        <span key={tech} className="px-2.5 py-0.5 rounded text-xs font-mono text-greenAccent bg-greenAccent/10">{tech}</span>
+                        <span key={tech} className="px-2.5 py-1 rounded-md text-xs font-mono font-semibold text-greenAccent bg-greenAccent/10 border border-greenAccent/20">{tech}</span>
                       ))}
                     </div>
                   </div>
@@ -62,7 +62,7 @@ export default function Services() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
-                className="relative pl-5 border-l-2 border-slate-700/60 hover:border-cyanAccent transition-colors"
+                className="card-elevated relative h-full rounded-2xl border border-slate-700/60 bg-cardBg/70 p-5 hover:border-cyanAccent/60 transition-colors"
               >
                 <span className="font-mono text-sm text-cyanAccent">{item.step}</span>
                 <h4 className="font-display text-lg font-semibold text-slate-100 mt-1 mb-2">{tr(item.title)}</h4>
@@ -71,12 +71,12 @@ export default function Services() {
             ))}
           </div>
 
-          <div className="mt-16 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 p-8 rounded-2xl border border-cyanAccent/30 bg-gradient-to-r from-cyanAccent/10 to-greenAccent/5">
+          <div className="card-elevated mt-16 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 p-8 rounded-2xl border border-cyanAccent/40 bg-gradient-to-r from-cyanAccent/15 to-greenAccent/10">
             <div>
               <p className="font-display text-2xl font-bold text-slate-100">{t('services.ctaTitle')}</p>
               <p className="text-slate-400 mt-1">{t('services.ctaText')}</p>
             </div>
-            <a href="#contact" className="group inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-cyanAccent text-darkBg font-bold whitespace-nowrap hover:shadow-[0_0_30px_rgba(0,212,255,0.5)] transition-shadow">
+            <a href="#contact" className="group inline-flex items-center gap-2 px-8 py-4 text-lg rounded-xl bg-cyanAccent text-darkBg font-bold whitespace-nowrap shadow-[0_18px_40px_-10px_rgba(0,212,255,0.65)] hover:shadow-[0_22px_50px_-10px_rgba(0,212,255,0.85)] transition-shadow">
               {t('services.ctaButton')} <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
             </a>
           </div>

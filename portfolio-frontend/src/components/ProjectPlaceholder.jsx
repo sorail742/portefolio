@@ -11,7 +11,7 @@ const lines = [
   ['w-10 bg-pink-400/80', 'w-6 bg-slate-600'],
 ];
 
-export default function ProjectPlaceholder({ title, large = false }) {
+export default function ProjectPlaceholder({ title, large = false, subtitle }) {
   return (
     <div className="absolute inset-0 overflow-hidden bg-gradient-to-br from-indigo-950 via-slate-900 to-cyan-950">
       <div className="absolute inset-0 bg-pattern-grid opacity-70" />
@@ -23,7 +23,7 @@ export default function ProjectPlaceholder({ title, large = false }) {
         {title}
       </p>
       <p className="absolute left-6 font-mono text-xs text-cyanAccent/80" style={{ top: large ? 72 : 58 }}>
-        &lt;/&gt; mobile app
+        {subtitle ?? '</> mobile app'}
       </p>
 
       {/* Téléphone */}

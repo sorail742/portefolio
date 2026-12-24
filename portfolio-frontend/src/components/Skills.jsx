@@ -50,7 +50,7 @@ export default function Skills() {
         </motion.div>
 
         {/* Domaines d'expertise */}
-        <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {skills.map((domain, idx) => {
             const Icon = icons[domain.icon];
             return (
@@ -60,16 +60,16 @@ export default function Skills() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.07 }}
-                className="group relative p-6 rounded-2xl bg-cardBg/60 backdrop-blur-sm border border-slate-700/50 hover:border-cyanAccent/40 hover:-translate-y-1 transition-all overflow-hidden"
+                className="card-elevated group relative h-full p-6 rounded-2xl bg-cardBg/80 backdrop-blur-sm border border-slate-700/60 hover:border-cyanAccent/50 hover:-translate-y-1 transition-all overflow-hidden"
               >
                 <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-cyanAccent/5 blur-2xl group-hover:bg-cyanAccent/15 transition-colors duration-500" />
                 <div className="relative flex items-center gap-3 mb-3">
                   <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-cyanAccent/10 border border-cyanAccent/20 text-cyanAccent group-hover:scale-110 transition-transform">
                     <Icon size={20} />
                   </div>
-                  <h4 className="font-display text-lg font-semibold text-slate-100">{tr(domain.title)}</h4>
+                  <h4 className="font-display text-xl font-bold text-slate-100">{tr(domain.title)}</h4>
                 </div>
-                <p className="relative text-sm text-slate-400 leading-relaxed mb-4">{tr(domain.description)}</p>
+                <p className="relative text-[15px] text-slate-300 leading-relaxed mb-5">{tr(domain.description)}</p>
                 <div className="relative flex flex-wrap gap-2">
                   {domain.items.map((item) => (
                     <span key={item} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono text-slate-300 bg-slate-800/60 border border-slate-700/50 hover:border-slate-500 hover:text-white transition-colors">

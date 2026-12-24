@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Github, Linkedin, Mail, MapPin, Command } from 'lucide-react';
+import { Github, Linkedin, Facebook, Mail, MapPin, Command } from 'lucide-react';
 import { profile } from '../data/profile';
 import { projects } from '../data/projects';
 import { allTechnologies } from '../data/skills';
@@ -71,7 +71,7 @@ const Typewriter = ({ texts }) => {
 export default function Hero({ ready = true }) {
   const { t, tr, lang } = useLanguage();
   return (
-    <section id="home" className="min-h-screen flex items-center pt-20 px-4 relative overflow-x-clip">
+    <section id="home" className="min-h-screen flex items-center pt-28 pb-16 lg:pt-24 lg:pb-20 px-4 relative overflow-x-clip">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {/* Glow Effects */}
         <motion.div
@@ -94,22 +94,22 @@ export default function Hero({ ready = true }) {
           className="max-w-3xl min-w-0"
         >
           {/* Photo compacte (mobile et tablette, le grand visuel prend le relais sur desktop) */}
-          <motion.div variants={item} className="lg:hidden relative w-24 h-24 mb-6">
+          <motion.div variants={item} className="lg:hidden relative w-28 h-28 mb-7">
             <div className="absolute -inset-[3px] rounded-full bg-[conic-gradient(from_var(--angle),#00d4ff,#22c55e,#3b82f6,#00d4ff)] animate-border-spin" />
-            <img src="/profile.png" alt="Sory Keita" className="relative w-full h-full rounded-full object-cover border-4 border-darkBg" />
+            <img src="/profile.png" alt="Sory Keita, développeur Full-Stack et Mobile à Labé, en Guinée" className="relative w-full h-full rounded-full object-cover border-4 border-darkBg shadow-[0_18px_40px_-12px_rgba(0,212,255,0.45)]" />
           </motion.div>
-          <motion.div variants={item} className="inline-flex items-center gap-2 px-3 py-1.5 mb-6 rounded-full border border-greenAccent/30 bg-greenAccent/10 text-greenAccent text-xs font-mono">
+          <motion.div variants={item} className="inline-flex items-center gap-2 px-4 py-2 mb-6 rounded-full border border-greenAccent/40 bg-greenAccent/10 text-greenAccent text-sm font-mono font-semibold">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-greenAccent opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-greenAccent"></span>
             </span>
             {t('hero.badge')}
           </motion.div>
-          <motion.p variants={item} className="text-greenAccent font-mono mb-4 text-lg">{t('hero.hello')}</motion.p>
+          <motion.p variants={item} className="text-greenAccent font-mono mb-3 text-lg sm:text-xl font-semibold">{t('hero.hello')}</motion.p>
           <motion.h1
             variants={nameContainer}
             aria-label={NAME}
-            className="text-6xl md:text-7xl xl:text-8xl font-display font-bold tracking-tighter mb-6 [perspective:600px]"
+            className="text-[3.25rem] leading-[1.02] sm:text-7xl xl:text-8xl font-display font-bold tracking-tighter mb-5 [perspective:600px]"
           >
             {NAME.split('').map((char, i) => (
               <motion.span
@@ -123,40 +123,43 @@ export default function Hero({ ready = true }) {
               </motion.span>
             ))}
           </motion.h1>
-          <motion.h2 variants={item} className="text-3xl md:text-4xl xl:text-5xl font-semibold font-mono text-slate-400 mb-8 min-h-[80px] md:min-h-[auto] md:whitespace-nowrap">
+          <motion.h2 variants={item} className="text-2xl sm:text-4xl xl:text-5xl font-semibold font-mono text-slate-200 mb-7 min-h-[72px] sm:min-h-[96px] xl:min-h-[60px]">
             <Typewriter key={lang} texts={t('hero.roles')} />
           </motion.h2>
-          <motion.p variants={item} className="text-xl text-slate-400 mb-4 max-w-2xl font-sans">
+          <motion.p variants={item} className="text-lg sm:text-xl leading-relaxed text-slate-300 mb-5 max-w-2xl font-sans">
             {t('hero.tagline')}
           </motion.p>
-          <motion.p variants={item} className="flex items-center text-sm text-slate-500 font-mono mb-10">
-            <MapPin size={14} className="mr-1.5" /> {tr(profile.location)} · {t('hero.remote')}
+          <motion.p variants={item} className="flex items-center text-base text-slate-400 font-mono mb-10">
+            <MapPin size={17} className="mr-2 text-cyanAccent" /> {tr(profile.location)} · {t('hero.remote')}
           </motion.p>
 
           <motion.div variants={item} className="flex flex-wrap gap-4">
             <MagneticButton>
-              <a href="#projects" className="group relative inline-block overflow-hidden px-6 sm:px-8 py-4 whitespace-nowrap bg-cyanAccent text-darkBg font-bold rounded shadow-[0_0_25px_rgba(0,212,255,0.35)] hover:shadow-[0_0_40px_rgba(0,212,255,0.6)] transition-shadow">
+              <a href="#projects" className="group relative inline-block overflow-hidden px-8 py-4 text-base sm:text-lg whitespace-nowrap bg-cyanAccent text-darkBg font-bold rounded-xl shadow-[0_18px_40px_-10px_rgba(0,212,255,0.65)] hover:shadow-[0_22px_50px_-10px_rgba(0,212,255,0.85)] transition-shadow">
                 <span className="relative z-10">{t('hero.ctaProjects')}</span>
                 {/* Reflet qui balaie le bouton au survol */}
                 <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/40 to-transparent" />
               </a>
             </MagneticButton>
             <MagneticButton>
-              <Link to="/cv" className="inline-block px-6 sm:px-8 py-4 whitespace-nowrap border border-slate-600 text-slate-300 font-bold rounded hover:border-cyanAccent hover:text-cyanAccent hover:bg-cyanAccent/5 transition-colors">
+              <Link to="/cv" className="inline-block px-8 py-4 text-base sm:text-lg whitespace-nowrap border-2 border-slate-500 bg-white/5 text-slate-100 font-bold rounded-xl shadow-[0_18px_40px_-18px_rgba(0,0,0,0.9)] hover:border-cyanAccent hover:text-cyanAccent hover:bg-cyanAccent/10 transition-colors">
                 {t('hero.ctaCv')}
               </Link>
             </MagneticButton>
           </motion.div>
 
-          <motion.div variants={item} className="flex items-center gap-5 mt-8">
-            <a href={profile.socials.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="text-slate-400 hover:text-cyanAccent hover:-translate-y-0.5 transition-all">
-              <Github size={22} />
+          <motion.div variants={item} className="flex items-center gap-3 mt-9">
+            <a href={profile.socials.github} target="_blank" rel="noreferrer" aria-label="GitHub de Sory Keita" className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-600 bg-cardBg/70 text-slate-200 shadow-lg hover:border-cyanAccent hover:text-cyanAccent hover:-translate-y-0.5 transition-all">
+              <Github size={21} />
             </a>
-            <a href={profile.socials.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="text-slate-400 hover:text-cyanAccent hover:-translate-y-0.5 transition-all">
-              <Linkedin size={22} />
+            <a href={profile.socials.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn de Sory Keita" className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-600 bg-cardBg/70 text-slate-200 shadow-lg hover:border-cyanAccent hover:text-cyanAccent hover:-translate-y-0.5 transition-all">
+              <Linkedin size={21} />
             </a>
-            <a href={`mailto:${profile.email}`} aria-label="Email" className="text-slate-400 hover:text-cyanAccent hover:-translate-y-0.5 transition-all">
-              <Mail size={22} />
+            <a href={profile.socials.facebook} target="_blank" rel="noreferrer" aria-label="Facebook de Sory Keita" className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-600 bg-cardBg/70 text-slate-200 shadow-lg hover:border-cyanAccent hover:text-cyanAccent hover:-translate-y-0.5 transition-all">
+              <Facebook size={21} />
+            </a>
+            <a href={`mailto:${profile.email}`} aria-label="Envoyer un email à Sory Keita" className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-600 bg-cardBg/70 text-slate-200 shadow-lg hover:border-cyanAccent hover:text-cyanAccent hover:-translate-y-0.5 transition-all">
+              <Mail size={21} />
             </a>
             <button
               type="button"
@@ -167,11 +170,11 @@ export default function Hero({ ready = true }) {
             </button>
           </motion.div>
 
-          <motion.div variants={item} className="grid grid-cols-3 gap-4 mt-14 max-w-lg">
+          <motion.div variants={item} className="grid grid-cols-3 gap-3 sm:gap-4 mt-12 max-w-xl">
             {stats.map((stat) => (
-              <div key={stat.key} className="border-l-2 border-cyanAccent/40 pl-4">
-                <div className="text-3xl md:text-4xl font-bold font-display text-slate-100">{stat.value}</div>
-                <div className="text-xs md:text-sm text-slate-500 mt-1">{t(`hero.stats.${stat.key}`)}</div>
+              <div key={stat.key} className="card-elevated h-full rounded-2xl border border-slate-700/60 bg-cardBg/70 p-4">
+                <div className="text-3xl md:text-4xl font-bold font-display text-cyanAccent">{stat.value}</div>
+                <div className="text-xs md:text-sm text-slate-300 mt-1 leading-snug">{t(`hero.stats.${stat.key}`)}</div>
               </div>
             ))}
           </motion.div>

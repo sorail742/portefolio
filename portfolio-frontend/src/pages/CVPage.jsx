@@ -11,6 +11,27 @@ export default function CVPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+
+    // Titre, description et adresse canonique propres à la page CV,
+    // restaurés en quittant la page pour ne pas polluer l'accueil.
+    const previousTitle = document.title;
+    const description = document.querySelector('meta[name="description"]');
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const previousDescription = description?.getAttribute('content');
+    const previousCanonical = canonical?.getAttribute('href');
+
+    document.title = 'CV de Sory Keita | Développeur Full-Stack & Mobile en Guinée';
+    description?.setAttribute(
+      'content',
+      'CV de Sory Keita, développeur Full-Stack & Mobile à Labé, en Guinée : React, Next.js, Node.js, Flutter, formations et projets. Disponible pour un emploi, du freelance ou un stage.'
+    );
+    canonical?.setAttribute('href', 'https://portefolio-six-chi.vercel.app/cv');
+
+    return () => {
+      document.title = previousTitle;
+      if (previousDescription) description?.setAttribute('content', previousDescription);
+      if (previousCanonical) canonical?.setAttribute('href', previousCanonical);
+    };
   }, []);
 
   return (

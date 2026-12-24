@@ -62,7 +62,7 @@ export default function About() {
               <div className="relative rounded-2xl overflow-hidden bg-darkBg aspect-[4/3]">
                 <img
                   src="/profile.png"
-                  alt="Sory Keita"
+                  alt="Sory Keita, développeur Full-Stack et Mobile à Labé, en Guinée"
                   loading="lazy"
                   className="w-full h-full object-cover object-[50%_30%] group-hover:scale-105 transition-transform duration-700"
                 />
@@ -82,7 +82,7 @@ export default function About() {
 
             <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
               {facts.map(({ Icon, label, value }) => (
-                <div key={label} className="p-4 rounded-xl bg-cardBg/60 backdrop-blur-sm border border-slate-700/50 hover:border-cyanAccent/40 transition-colors">
+                <div key={label} className="card-elevated h-full p-4 rounded-xl bg-cardBg/80 backdrop-blur-sm border border-slate-700/60 hover:border-cyanAccent/50 transition-colors">
                   <Icon size={18} className="text-cyanAccent mb-2" />
                   <p className="text-[11px] uppercase tracking-wider text-slate-500 font-mono">{label}</p>
                   <p className="text-sm text-slate-200 mt-0.5 leading-snug">{value}</p>
@@ -104,7 +104,7 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.07 }}
-                className={`group flex gap-4 p-5 rounded-xl bg-cardBg/60 backdrop-blur-sm border border-slate-700/50 ${style.border} hover:-translate-y-1 transition-all`}
+                className={`card-elevated group flex h-full gap-4 p-5 rounded-xl bg-cardBg/80 backdrop-blur-sm border border-slate-700/60 ${style.border} hover:-translate-y-1 transition-all`}
               >
                 <div className={`shrink-0 w-11 h-11 rounded-lg flex items-center justify-center ${style.bg} ${style.color}`}>
                   <style.Icon size={20} />
