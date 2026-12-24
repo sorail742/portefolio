@@ -20,7 +20,7 @@ export default function Skills() {
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, margin: '-100px' }}
           onViewportEnter={() => setInView(true)}
           className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-12 items-center"
@@ -56,10 +56,10 @@ export default function Skills() {
             return (
               <motion.div
                 key={domain.title.fr}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.07 }}
+                initial={{ opacity: 0, y: 34, scale: 0.98 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ type: 'spring', stiffness: 240, damping: 24, delay: idx * 0.07 }}
                 className="card-elevated group relative h-full p-6 rounded-2xl bg-cardBg/80 backdrop-blur-sm border border-slate-700/60 hover:border-cyanAccent/50 hover:-translate-y-1 transition-all overflow-hidden"
               >
                 <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-cyanAccent/5 blur-2xl group-hover:bg-cyanAccent/15 transition-colors duration-500" />

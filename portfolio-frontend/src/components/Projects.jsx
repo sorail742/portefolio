@@ -7,10 +7,9 @@ import ProjectModal from './ProjectModal';
 import ProjectPlaceholder from './ProjectPlaceholder';
 import { useLanguage } from '../i18n/LanguageContext';
 
-// Filtres : technologies utilisées par au moins deux projets
-const techCounts = projects.flatMap((p) => p.tech).reduce((acc, t) => ({ ...acc, [t]: (acc[t] || 0) + 1 }), {});
+// Filtres par catégorie, avec transition animée des cartes (layout)
 const ALL = 'all';
-const filters = [ALL, ...Object.keys(techCounts).filter((tech) => techCounts[tech] > 1)];
+const filters = [ALL, 'platform', 'mobile', 'web'];
 
 export default function Projects() {
   const { t, tr } = useLanguage();
@@ -20,7 +19,14 @@ export default function Projects() {
 
   const visibleProjects = activeFilter === ALL
     ? projects
-    : projects.filter((p) => p.tech.includes(activeFilter));
+    : projects.filter((p) => p.category === activeFilter);
+
+  // Halo qui suit le curseur sur la carte survolée (bureau seulement, via CSS)
+  const handleSpotlight = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  };
 
   // Cartes toutes de même taille dans une rangée : aucune carte élargie,
   // la grille étire chaque carte à la hauteur de sa rangée.
@@ -43,11 +49,18 @@ export default function Projects() {
                 type="button"
                 onClick={() => setActiveFilter(filter)}
                 aria-pressed={activeFilter === filter}
-                className={`px-4 py-2 rounded-full text-sm font-mono font-semibold border transition-colors ${activeFilter === filter
-                  ? 'bg-cyanAccent text-darkBg border-cyanAccent'
-                  : 'border-slate-700 text-slate-400 hover:border-cyanAccent/50 hover:text-cyanAccent'}`}
+                className={`relative px-5 py-2.5 rounded-full text-sm font-mono font-semibold border transition-colors ${activeFilter === filter
+                  ? 'text-darkBg border-cyanAccent'
+                  : 'border-slate-700 text-slate-300 hover:border-cyanAccent/50 hover:text-cyanAccent'}`}
               >
-                {filter === ALL ? t('projects.all') : filter}
+                {activeFilter === filter && (
+                  <motion.span
+                    layoutId="project-filter-pill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    className="absolute inset-0 rounded-full bg-cyanAccent shadow-[0_10px_28px_-10px_rgba(0,212,255,0.8)]"
+                  />
+                )}
+                <span className="relative z-10">{filter === ALL ? t('projects.all') : t(`projects.categories.${filter}`)}</span>
               </button>
             ))}
           </div>
@@ -58,14 +71,15 @@ export default function Projects() {
               <motion.div
                 layout
                 key={project.title}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ delay: idx * 0.05 }}
-                whileHover={{ y: -8, scale: 1.02 }}
+                initial={{ opacity: 0, y: 36, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.18 } }}
+                transition={{ type: 'spring', stiffness: 260, damping: 26, delay: Math.min(idx, 8) * 0.06 }}
+                whileHover={{ y: -10, scale: 1.015 }}
                 whileTap={{ scale: 0.98 }}
+                onMouseMove={handleSpotlight}
                 onClick={() => setSelectedProject(project)}
-                className="card-elevated h-full bg-cardBg relative border border-slate-700/60 rounded-2xl flex flex-col group transition-all hover:border-cyanAccent/60 cursor-pointer overflow-hidden"
+                className="card-elevated card-spotlight h-full bg-cardBg relative border border-slate-700/60 rounded-2xl flex flex-col group hover:border-cyanAccent/60 cursor-pointer overflow-hidden"
               >
                 {/* Project Image or Gradient Placeholder */}
                 <div className="h-52 sm:h-56 shrink-0 relative flex items-center justify-center overflow-hidden group bg-slate-900">

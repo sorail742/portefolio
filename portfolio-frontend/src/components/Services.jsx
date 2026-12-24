@@ -14,8 +14,8 @@ export default function Services() {
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, margin: '-60px' }}
         >
           <SectionTitle number="03" className="mb-4">{t('services.title')}</SectionTitle>
           <p className="text-slate-300 text-lg leading-relaxed max-w-2xl mb-12">
@@ -28,10 +28,10 @@ export default function Services() {
               return (
                 <motion.div
                   key={service.title.fr}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.1 }}
+                  initial={{ opacity: 0, y: 34, scale: 0.98 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ type: 'spring', stiffness: 240, damping: 24, delay: idx * 0.08 }}
                   className="card-elevated group relative h-full p-8 rounded-2xl bg-cardBg/80 backdrop-blur-sm border border-slate-700/60 hover:border-cyanAccent/60 hover:-translate-y-1 transition-all overflow-hidden"
                 >
                   <div className="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-cyanAccent/5 blur-2xl group-hover:bg-cyanAccent/15 transition-colors duration-500" />
@@ -58,10 +58,10 @@ export default function Services() {
             {process.map((item, idx) => (
               <motion.div
                 key={item.step}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
+                initial={{ opacity: 0, y: 34, scale: 0.98 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ type: 'spring', stiffness: 240, damping: 24, delay: idx * 0.08 }}
                 className="card-elevated relative h-full rounded-2xl border border-slate-700/60 bg-cardBg/70 p-5 hover:border-cyanAccent/60 transition-colors"
               >
                 <span className="font-mono text-sm text-cyanAccent">{item.step}</span>

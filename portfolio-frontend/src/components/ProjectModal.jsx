@@ -26,9 +26,10 @@ export default function ProjectModal({ project, onClose }) {
       onClick={onClose}
     >
       <motion.div
-        initial={{ opacity: 0, y: 30, scale: 0.97 }}
+        initial={{ opacity: 0, y: 48, scale: 0.92 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 30, scale: 0.97 }}
+        exit={{ opacity: 0, y: 32, scale: 0.95, transition: { duration: 0.2 } }}
+        transition={{ type: 'spring', stiffness: 300, damping: 30 }}
         role="dialog"
         aria-modal="true"
         aria-label={project.title}
